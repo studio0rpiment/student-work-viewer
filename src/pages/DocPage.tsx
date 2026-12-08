@@ -1,9 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import HomeLink from '../components/HomeLink'
 import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
 import { APP_NAME, courseForTerm } from '../site'
-import type { Doc, DocSection } from '../content/docs'
+import type { Doc, DocSection, DocTab } from '../content/docs'
 import type { ThemeMode } from '../themes'
 
 interface Props {
@@ -13,11 +13,25 @@ interface Props {
   onToggleTheme: () => void
 }
 
-/** A course document, laid out like the midterm: contents bar with the due date on the left, text on the right. */
+/**
+ * A course document, laid out like the midterm: contents bar with the due date on the left, text on the right.
+ * A document with more than one tab shows a tab bar under the title; the open tab is `?tab=<id>` in the address.
+ */
 export default function DocPage({ doc, navigate, themeMode, onToggleTheme }: Props) {
+  const [tabId, setTabId] = useState(() => new URLSearchParams(location.search).get('tab'))
+  const tab: DocTab = doc.tabs.find((t) => t.id === tabId) ?? doc.tabs[0]
+
   useEffect(() => {
     document.title = `${doc.title} — ${APP_NAME}`
   }, [doc])
+
+  function openTab(id: string) {
+    setTabId(id)
+    // The first tab is the plain address, so existing links keep working.
+    const search = id === doc.tabs[0].id ? '' : `?tab=${id}`
+    history.replaceState(null, '', location.pathname + search)
+    window.scrollTo(0, 0)
+  }
 
   return (
     <div className="doc-layout">
@@ -29,10 +43,10 @@ export default function DocPage({ doc, navigate, themeMode, onToggleTheme }: Pro
       <nav className="doc-toc" aria-label="Contents">
         <p className="doc-toc__due">
           <span>Due</span>
-          <span>{doc.due}</span>
+          <span>{tab.due}</span>
         </p>
         <ol>
-          {doc.sections.map((s) => (
+          {tab.sections.map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`}>{s.tocLabel ?? s.heading}</a>
               {s.outline && (
@@ -53,20 +67,39 @@ export default function DocPage({ doc, navigate, themeMode, onToggleTheme }: Pro
             {doc.title} <span className="doc__accent">{doc.term}</span>
           </h1>
           <p className="doc__subtitle">{doc.subtitle}</p>
-          <p className="doc__subtitle">Due {doc.due}</p>
+          <p className="doc__subtitle">Due {tab.due}</p>
         </header>
 
-        {doc.intro && <div className="doc__intro doc__prose">{doc.intro}</div>}
-
-        {groupSections(doc.sections).map((group) =>
-          group.length > 1 ? (
-            <div key={group[0].id} className="doc__columns">
-              {group.map(renderSection)}
-            </div>
-          ) : (
-            renderSection(group[0])
-          ),
+        {doc.tabs.length > 1 && (
+          <div className="doc__tabs" role="tablist">
+            {doc.tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={t.id === tab.id}
+                className="doc__tab"
+                onClick={() => openTab(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         )}
+
+        <div role={doc.tabs.length > 1 ? 'tabpanel' : undefined}>
+          {tab.intro && <div className="doc__intro doc__prose">{tab.intro}</div>}
+
+          {groupSections(tab.sections).map((group) =>
+            group.length > 1 ? (
+              <div key={group[0].id} className="doc__columns">
+                {group.map(renderSection)}
+              </div>
+            ) : (
+              renderSection(group[0])
+            ),
+          )}
+        </div>
       </main>
     </div>
   )

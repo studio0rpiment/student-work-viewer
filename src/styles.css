@@ -733,6 +733,31 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: po
 .doc__prose a { color: inherit; text-decoration-style: dashed; text-underline-offset: 0.2em; }
 .doc__prose a:hover { text-decoration-style: solid; }
 
+/* Tabs (Proposal · Rubric): text labels, muted at rest, a solid underline on the open one. */
+.doc__tabs { display: flex; gap: 1.5rem; margin: 2.5rem 0 0; max-width: 40rem; border-bottom: 1px dashed var(--muted); }
+.doc__tab {
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  padding: 0 0 0.6rem;
+  cursor: pointer;
+}
+.doc__tab:hover { color: var(--line); }
+.doc__tab[aria-selected='true'] { color: var(--line); border-bottom-color: var(--line); }
+
+/* Rubric tables: 1px rules, no fills. */
+.doc__table { width: 100%; border-collapse: collapse; margin: 0 0 0.9rem; }
+.doc__table th, .doc__table td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px dashed var(--muted); }
+.doc__table th { font-weight: 400; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: lowercase; color: var(--muted); border-bottom-style: solid; }
+.doc__table td:nth-child(2) { white-space: nowrap; color: var(--accent); }
+.doc__table tfoot td { border-bottom: 0; border-top: 1px solid var(--muted); }
+
 /* ---- release form (/release) and releases list (/edit/releases) ---- */
 .release {
   max-width: 40rem;

@@ -20,16 +20,24 @@ export interface DocSection {
   paired?: boolean
 }
 
+/** One tab of a document. A document with a single tab shows no tab bar. */
+export interface DocTab {
+  /** Also the `?tab=` value in the address. */
+  id: string
+  label: string
+  /** Shown at the top of the contents bar and under the title, e.g. "Tue 17 Nov". */
+  due: string
+  intro?: ReactNode
+  sections: DocSection[]
+}
+
 export interface Doc {
   slug: string
   /** The course's term; the back link and the course page find the course by it. */
   term: string
   title: string
   subtitle: string
-  /** Shown at the top of the contents bar and under the title, e.g. "Tue 17 Nov". */
-  due: string
-  intro?: ReactNode
-  sections: DocSection[]
+  tabs: DocTab[]
 }
 
 /** Proposals for the Nov 17 crit go here. */
@@ -52,11 +60,14 @@ function FurtherInvestigation() {
   )
 }
 
-const FINAL_PROPOSAL: Doc = {
-  slug: 'final-proposal',
-  term: 'F26',
-  title: 'Final Project Proposal',
-  subtitle: 'CIXD/CDES 3110/6110 Experimental Tools and Technology, Fall 2026.',
+/** Final projects go here for Dec 15. */
+const FINAL_PROJECTS_FOLDER = 'https://drive.google.com/drive/folders/1v6pO2QcBNQBjQbfc8mJk3izrEwnuq793'
+
+const RELEASE_FORM = '/release?course=experimental-tools-f26&term=F26'
+
+const PROPOSAL_TAB: DocTab = {
+  id: 'proposal',
+  label: 'Proposal',
   due: 'Tue 17 Nov, 13:00',
   intro: (
     <p>
@@ -204,6 +215,211 @@ const FINAL_PROPOSAL: Doc = {
       ),
     },
   ],
+}
+
+/** Decided Tue 8 Dec (Class 14); source: ExperimentalTools_F26_Final_Project_Rubric.md. */
+const RUBRIC_TAB: DocTab = {
+  id: 'rubric',
+  label: 'Rubric',
+  due: 'Tue 15 Dec, 23:59',
+  intro: (
+    <p>
+      The final project is 30% of your course grade. It is scored out of 100 points on the syllabus letter bands. Each
+      criterion comes from your proposal or the syllabus.
+    </p>
+  ),
+  sections: [
+    {
+      id: 'deliverables',
+      heading: 'Deliverables',
+      outline: ['The work itself', 'Process documentation', 'AI record', 'Statement', 'Bibliography'],
+      body: (
+        <>
+          <p>You defined your deliverables in class on Dec 8. Your final submission includes:</p>
+          <ol>
+            <li>
+              <strong>The work itself</strong>, named specifically: a site URL, an .mp4, a .toe file plus a recording,
+              a model plus a demo, or an essay of about 4,000 words.
+            </li>
+            <li>
+              <strong>Process documentation</strong>: your iterations, and what changed after the crit and after your
+              revised proposal.
+            </li>
+            <li>
+              <strong>AI record</strong>, if you used AI: your thinking before you asked, what the tool proposed, and
+              what you kept or rejected and why.
+            </li>
+            <li>
+              <strong>Statement</strong>, 300–500 words: where the project comes from, the question driving it, and
+              what you found out.
+            </li>
+            <li>
+              <strong>Bibliography</strong>: at least three articles from <FurtherInvestigation />, cited with their
+              Citation field.
+            </li>
+          </ol>
+        </>
+      ),
+    },
+    {
+      id: 'rubric',
+      heading: 'Rubric (100 points)',
+      tocLabel: 'Rubric',
+      outline: [
+        'Deliverables 20',
+        'Tool and technique 25',
+        'Question and outcome 15',
+        'Process and documentation 15',
+        'Research 10',
+        'Craft and presentation 15',
+      ],
+      body: (
+        <table className="doc__table">
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>Points</th>
+              <th>What earns the points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Deliverables</td>
+              <td>20</td>
+              <td>You turn in what you defined on Dec 8, complete and working.</td>
+            </tr>
+            <tr>
+              <td>Tool and technique</td>
+              <td>25</td>
+              <td>You apply a tool or method from class and show how you learned what you didn’t already know.</td>
+            </tr>
+            <tr>
+              <td>Question and outcome</td>
+              <td>15</td>
+              <td>A clear driving question, and work that shows what you found out, including what didn’t work.</td>
+            </tr>
+            <tr>
+              <td>Process and documentation</td>
+              <td>15</td>
+              <td>Your iterations, your response to the crit and revised proposal, and your AI record.</td>
+            </tr>
+            <tr>
+              <td>Research</td>
+              <td>10</td>
+              <td>
+                At least three <FurtherInvestigation /> articles, cited and visibly in use in the work, not just
+                listed.
+              </td>
+            </tr>
+            <tr>
+              <td>Craft and presentation</td>
+              <td>15</td>
+              <td>Finish, clarity, organized files, and it runs where you say it runs.</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td>100</td>
+              <td />
+            </tr>
+          </tfoot>
+        </table>
+      ),
+    },
+    {
+      id: 'sources',
+      heading: 'Where Each Criterion Comes From',
+      tocLabel: 'Where each comes from',
+      body: (
+        <ul>
+          <li>
+            <strong>Deliverables:</strong> the proposal question “What deliverables will best demonstrate your
+            project’s outcomes?”
+          </li>
+          <li>
+            <strong>Tool and technique:</strong> the proposal’s “Where it comes from” and “Tools and materials.” The
+            project grows out of class work.
+          </li>
+          <li>
+            <strong>Question and outcome:</strong> the proposal’s “The question or idea driving it” and “What you will
+            make.”
+          </li>
+          <li>
+            <strong>Process and documentation:</strong> the schedule (crit, revised proposal, progress demo) and the
+            syllabus standard for documenting AI use.
+          </li>
+          <li>
+            <strong>Research:</strong> the proposal bibliography, at least three <FurtherInvestigation /> articles
+            with their Citation field.
+          </li>
+          <li>
+            <strong>Craft and presentation:</strong> the syllabus requirement for formatted digital packages. Grades
+            are held until your files are on the course site.
+          </li>
+        </ul>
+      ),
+    },
+    {
+      id: 'letter-bands',
+      heading: 'Letter Bands',
+      paired: true,
+      body: (
+        <table className="doc__table">
+          <tbody>
+            {[
+              ['A', '94–100'],
+              ['A-', '90–<94'],
+              ['B+', '87–<90'],
+              ['B', '84–<87'],
+              ['B-', '80–<84'],
+              ['C+', '77–<80'],
+              ['C', '74–<77'],
+              ['F', '<60'],
+            ].map(([letter, points]) => (
+              <tr key={letter}>
+                <td>{letter}</td>
+                <td>{points}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ),
+    },
+    {
+      id: 'submission',
+      heading: 'Submission',
+      paired: true,
+      body: (
+        <>
+          <p>
+            Upload everything to the{' '}
+            <a href={FINAL_PROJECTS_FOLDER} target="_blank" rel="noreferrer">
+              Final Projects
+            </a>{' '}
+            folder.
+          </p>
+          <p>
+            To let your work be shown on this site, fill in the <a href={RELEASE_FORM}>release form</a>. It covers all
+            your work from the course, has no effect on your grade, and you can revoke it.
+          </p>
+          <p className="doc__notice">
+            <span>
+              Projects not turned in by <span className="doc__accent doc__nowrap">Dec 15 at 23:59</span> will receive a 0.
+            </span>
+          </p>
+        </>
+      ),
+    },
+  ],
+}
+
+const FINAL_PROPOSAL: Doc = {
+  slug: 'final-proposal',
+  term: 'F26',
+  title: 'Final Project',
+  subtitle: 'CIXD/CDES 3110/6110 Experimental Tools and Technology, Fall 2026.',
+  tabs: [PROPOSAL_TAB, RUBRIC_TAB],
 }
 
 export const DOCS: Doc[] = [FINAL_PROPOSAL]
