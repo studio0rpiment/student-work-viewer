@@ -9,7 +9,7 @@
  */
 
 /** The address students write to when they change their mind. */
-export const CONTACT_EMAIL = ''
+export const CONTACT_EMAIL = 'kevinpatton@gwu.edu'
 
 /** How soon a change takes effect. */
 export const TURNAROUND = 'usually within a week'
