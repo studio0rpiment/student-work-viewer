@@ -309,27 +309,5 @@
       }
     ],
     "response": "As I traced the journey of the Amazon Echo, from how it is used by customers to how it is transported, produced, and assembled from materials extracted from the natural environment, I began to see that the object is no loger simply an AI system that processes information and generates responses. Instead, it is part of a much larger physical and technological infrastructure.\n\nThe Amazon Echo depends on materials and environmental systems as its original resources. It also requires human labors to extract materials, design and manufacture components, transport and distribute products, construct facilities, and manage and analyze the entire process to ensure stable and reliable production. This creates a network of interconnected industries and workers that support the product throughout its lifecycle.\n\nWhile human labors and machines produce the physical and visible components of the Amazon Echo, computing, data, and network systems provide the invisible information infrastructure that allows it to function."
-  },
-  {
-    "name": "Yingying",
-    "title": null,
-    "stops": [
-      {
-        "kind": "computing",
-        "label": "Computing system",
-        "caption": "The Echo Dot is a physical computer: an ARM processor, flash memory, DRAM, a power-management chip, and Wi-Fi/Bluetooth radios that capture audio and route it to Amazon's servers. Every command travels to remote data centers whose cooling can consume 30–40% of their power, much of it evaporated water — one short AI request can use roughly a 500ml bottle."
-      },
-      {
-        "kind": "labour",
-        "label": "Human labour",
-        "caption": "Behind that cobalt are people, not machines. Amnesty International documented roughly 40,000 children mining in southern DRC, some as young as seven, working up to twelve hours a day for one to two dollars. Using hand tools in unfortified tunnels, without gloves or masks, they inhale cobalt dust that scars lungs; at least 80 died underground in fifteen months (Amnesty, 2016)."
-      },
-      {
-        "kind": "material",
-        "label": "Mines & mineral extraction",
-        "caption": "The Echo's battery and circuitry depend on cobalt, lithium, tin, and tantalum, dug largely from the Democratic Republic of Congo, which supplies over half the world's cobalt. Around a fifth is mined by hand. The ore is trucked to Kolwezi's Musompo market, sold to traders, and shipped to Chinese refiners like Huayou Cobalt before it becomes battery-grade metal."
-      }
-    ],
-    "response": "Before tracing this path, I would have described an AI system mainly as a model that receives information, processes it, and produces an output. Following the Amazon Echo outward changed that description. The Echo depends on processors, memory, communication hardware, manufacturing, assembly workers, mined materials, and refining before any voice command can be processed. The AI is therefore not just the model running somewhere in the cloud. It is also the physical system that makes the model possible.\n\nWhat changed most for me was the system boundary. I normally think about AI starting from the device or the server. This map pushes that boundary much further back, to factories, workers, mines, and the Earth itself. The materials inside a small consumer device come from extraction and refining processes that create waste, pollution, and dangerous working conditions. The people who manufacture and assemble these components are also part of the system, even though they are almost invisible when we use the product.\n\nTracing this path makes AI look less like an abstract technology and more like an industrial infrastructure built from materials, labour, energy, and global supply chains.\n\nAmnesty International. (2016). “This is what we die for”: Human rights abuses in the Democratic Republic of the Congo power the global trade in cobalt. https://www.amnesty.org/en/documents/afr62/3183/2016/en/\n\nCrawford, K., & Joler, V. (2018). Anatomy of an AI system: The Amazon Echo as an anatomical map of human labor, data and planetary resources. https://anatomyof.ai/\n\nInternational Energy Agency. (2025). Energy and AI. https://www.iea.org/reports/energy-and-ai"
   }
 ]

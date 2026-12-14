@@ -232,23 +232,5 @@
       "relationship": "tree and fungi. When I typed tree, trees showed up at the sidebar and fungi didn’t show up. However, when I typed trees, fungi showed up at the sidebar. So tree and fungi could have a possible relationship."
     },
     "closing": "It uses colors on the scatter chart(not sure if I say it right?) to visualize data, neurons and weight values. Colors from orange to white and to blue are used as representing -1 to 1, and the gradient in between them is also telling the story at the OUTPUT."
-  },
-  {
-    "name": "Yingying",
-    "networks": "When I change the neurons from 4 to 1, the output boundary becomes simpler and less accurate.",
-    "tokens": "I removed the “D” from “TouchDesigner.” The tokenizer separated “esign” and “er” into individual tokens, increasing the total number of tokens from 9 to 10.",
-    "embeddings": {
-      "word": null,
-      "near": [
-        "Guitar",
-        "Piano"
-      ],
-      "far": [
-        "Algebra",
-        "Spain"
-      ],
-      "relationship": "Guitar and piano are both musical instruments."
-    },
-    "closing": "The TensorFlow Playground helped me understand the training process more visually. By changing the number of neurons myself, I could directly see how it affected the output boundary and accuracy."
   }
 ]

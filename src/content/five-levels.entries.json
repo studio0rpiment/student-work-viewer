@@ -450,42 +450,5 @@
     ],
     "product": null,
     "visualize": null
-  },
-  {
-    "name": "Yingying",
-    "levels": [
-      {
-        "level": 1,
-        "case": "Forwarded a 50-page Greek PDF over Telegram and got a reviewed PR back",
-        "note": "uses tools to read and modify files and run tests.",
-        "source": null
-      },
-      {
-        "level": 2,
-        "case": "A software consultancy built an internal Slack assistant that knows the company",
-        "note": "uses company knowledge to provide relevant information.",
-        "source": null
-      },
-      {
-        "level": 3,
-        "case": "28 cron jobs, 30+ skills, and a 3am “Dreaming” job that writes tomorrow’s context",
-        "note": "extracts decisions, experiences, and mistakes from previous conversations for future use.",
-        "source": null
-      },
-      {
-        "level": 4,
-        "case": "Agent teams that message each other peer-to-peer and self-schedule wake-ups",
-        "note": "Multiple agents communicate, delegate work, and coordinate tasks.",
-        "source": null
-      },
-      {
-        "level": 5,
-        "case": "Razorpay gives 220+ employees their own isolated, always-on Hermes agent",
-        "note": "Hermes is deployed as an always-on production system for hundreds of employees using isolated infrastructure.",
-        "source": null
-      }
-    ],
-    "product": null,
-    "visualize": null
   }
 ]

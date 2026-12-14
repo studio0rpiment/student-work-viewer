@@ -184,8 +184,7 @@ select s.id, v.name, v.url_a, v.url_b, v.sort
 from showcases s,
   (values
     ('Daon',     '/sites/daon-slop.html',                                        'https://mcpnps.vercel.app/',                                          0),
-    ('Sonia',    'https://soniahougw.github.io/roosevelt-island/#memorial',      'https://soniahougw.github.io/Theodore-Roosevelt-Island-2nd-web/',    1),
-    ('Yingying', 'https://yingyingsun-crypto.github.io/rock-creek-AI-Slop/',      'https://yingyingsun-crypto.github.io/rock-creek-mcp-skill/',          2)
+    ('Sonia',    'https://soniahougw.github.io/roosevelt-island/#memorial',      'https://soniahougw.github.io/Theodore-Roosevelt-Island-2nd-web/',    1)
   ) as v(name, url_a, url_b, sort)
 where s.slug = 'slop-vs-mcp'
   and not exists (select 1 from entries e where e.showcase_id = s.id);

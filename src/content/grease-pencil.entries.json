@@ -118,15 +118,5 @@
     "caption": "animation"
    }
   ]
- },
- {
-  "name": "Yingying",
-  "items": [
-   {
-    "src": "/work/grease-pencil/yingying/animation.mp4",
-    "kind": "video",
-    "caption": "animation"
-   }
-  ]
  }
 ]
