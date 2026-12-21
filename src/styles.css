@@ -619,9 +619,20 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: po
 .media-flow__drag .tile__img { pointer-events: none; -webkit-user-drag: none; }
 /* Hand Drawn: each person's work packed inside their own section. */
 .media-entry .media-flow { margin: 1.25rem 0 0; }
-/* Final Projects: the student's words under the work, at a reading width. */
-.project__text { margin-top: 1.5rem; max-width: 48rem; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.6; }
-.project__text p { margin: 0 0 0.6rem; }
+/* Final Projects: one box per project, packed and draggable (PackedBoxes). */
+.boxes { position: relative; }
+.box { position: absolute; box-sizing: border-box; padding: 0.75rem; border: 1px dashed var(--muted); background: var(--bg); }
+.box:hover { border-style: solid; }
+.box__head { margin: 0 0 0.6rem; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); touch-action: none; }
+.box__head .label--student { color: var(--line); }
+.box [data-grip] { cursor: grab; user-select: none; -webkit-user-select: none; }
+.box [data-grip]:active { cursor: grabbing; }
+.box [data-grip] .tile__pick { cursor: inherit; }
+.box .media-flow { margin: 0; }
+.box__text { margin-top: 0.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; line-height: 1.6; }
+.box__text .disclose { width: 100%; }
+.box__text .disclose__body { max-width: 42rem; }
+.box__text p { margin: 0 0 0.6rem; }
 .lightbox__svg { width: min(80vw, 60rem); height: 75vh; background: var(--line); mask: center / contain no-repeat; -webkit-mask: center / contain no-repeat; }
 
 /* ---- course documents (final proposal): the midterm's layout ----

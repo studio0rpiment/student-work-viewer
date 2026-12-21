@@ -3,6 +3,7 @@ import Disclose from '../components/Disclose'
 import HomeLink from '../components/HomeLink'
 import Label from '../components/Label'
 import MediaFlow, { type FlowItem } from '../components/MediaFlow'
+import PackedBoxes, { type Box } from '../components/PackedBoxes'
 import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
 import { APP_NAME, courseForTerm } from '../site'
@@ -493,10 +494,14 @@ function Packed({ entries, shuffled, draggable }: { entries: MediaEntry[]; shuff
   )
 }
 
-/* ---------- Final Projects: the work, then the student's own words ---------- */
+/* ---------- Final Projects: a box around each project's images, packed; drag to move ---------- */
 
 function Projects({ entries: given }: { entries: ProjectEntry[] }) {
-  const entries = useMemo(() => shuffle(given), [given])
+  // A new order on every visit, the larger projects first so the boxes pack tightly.
+  const entries = useMemo(
+    () => shuffle(given).sort((a, b) => Number(b.items.length > 1) - Number(a.items.length > 1)),
+    [given],
+  )
   const [open, setOpen] = useState<FlowItem | null>(null)
 
   useEffect(() => {
@@ -506,36 +511,49 @@ function Projects({ entries: given }: { entries: ProjectEntry[] }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const flow = (items: MediaItem[], tile: number) => (
-    <MediaFlow items={items.map((i) => ({ ...i, who: i.caption ?? '' }))} tile={tile} onSelect={setOpen} />
-  )
+  const boxes: Box[] = useMemo(() => {
+    const flow = (items: MediaItem[], tile: number) => (
+      <MediaFlow items={items.map((i) => ({ ...i, who: i.caption ?? '' }))} tile={tile} onSelect={setOpen} />
+    )
+    return entries.map((e) => {
+      // The images fill the box: one large, or a few columns of smaller ones (two on a phone).
+      const n = e.items.length === 1 ? 1 : e.items.length <= 6 ? 3 : 4
+      const tile = (inner: number, cols: number) => (inner - (cols - 1) * 0.3125) / cols - 0.01
+      return {
+        id: e.name,
+        span: n === 1 ? 1 : 2,
+        content: (inner: number) => (
+          <>
+            <h2 className="box__head" data-grip="touch">
+              <span className="label--student">{e.name}</span>
+              <span> · {e.title}</span>
+            </h2>
+            <div data-grip="mouse">{flow(e.items, tile(inner, inner < 30 ? Math.min(n, 2) : n))}</div>
+            <div className="box__text">
+              <Disclose label={e.textLabel}>
+                <Text>{e.text}</Text>
+              </Disclose>
+              {(e.process || e.processItems) && (
+                <Disclose label="process">
+                  {e.process && <Text>{e.process}</Text>}
+                  {e.processItems && flow(e.processItems, tile(inner, inner < 30 ? 3 : 6))}
+                </Disclose>
+              )}
+              {e.link && (
+                <a className="label label--link" href={e.link} target="_blank" rel="noreferrer">
+                  open the website
+                </a>
+              )}
+            </div>
+          </>
+        ),
+      }
+    })
+  }, [entries])
 
   return (
     <>
-      {entries.map((e) => (
-        <section key={e.name} className="writing__section media-entry project">
-          <h2 className="writing__h2">
-            <span className="label--student">{e.name}</span>
-            <span> · {e.title}</span>
-          </h2>
-          {e.link && (
-            <a className="label label--link" href={e.link} target="_blank" rel="noreferrer">
-              open the website
-            </a>
-          )}
-          {flow(e.items, e.items.length === 1 ? 40 : 18)}
-          <div className="project__text">
-            <Label className="label--muted">{e.textLabel}</Label>
-            <Long text={e.text} limit={520} />
-            {(e.process || e.processItems) && (
-              <Disclose label="process">
-                {e.process && <Text>{e.process}</Text>}
-                {e.processItems && flow(e.processItems, 14)}
-              </Disclose>
-            )}
-          </div>
-        </section>
-      ))}
+      <PackedBoxes boxes={boxes} />
       {open && (
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
           {open.kind === 'video' ? (
