@@ -12,6 +12,7 @@ export interface CourseLink {
 export interface Course {
   /** URL segment under /classes/ — lowercase, e.g. experimental-tools-f26. */
   slug: string
+  /** Course number; leave empty until it is known. */
   code: string
   title: string
   /** Term code, e.g. F26. Showcases whose term matches (any case) belong to this course. */
@@ -22,6 +23,10 @@ export interface Course {
   links: CourseLink[]
   /** Links shown only to a signed-in admin (/edit). The pages they open check the sign-in themselves. */
   adminLinks?: CourseLink[]
+  /** Work that is planned but has no page yet: listed without a link. Take an item out once its page exists. */
+  planned?: { label: string; note?: string }[]
+  /** Only a signed-in admin sees the course. Remove this to publish it. */
+  draft?: boolean
 }
 
 /**
@@ -29,6 +34,22 @@ export interface Course {
  * its term; if two courses ever run in the same term, give showcases a course column.
  */
 export const COURSES: Course[] = [
+  {
+    // Placeholders until Kevin decides. The forms app's settings for this course are in its lib/course.ts:
+    // keep the deliverable names the same in both.
+    slug: 'prototyping-sp27',
+    code: '',
+    title: 'Prototyping',
+    term: 'SP27',
+    links: [],
+    planned: [
+      ...Array.from({ length: 5 }, (_, i) => ({ label: `Deliverable ${i + 1}`, note: 'date to come' })),
+      { label: 'Midterm', note: 'date to come' },
+      ...Array.from({ length: 5 }, (_, i) => ({ label: `Deliverable ${i + 6}`, note: 'date to come' })),
+      { label: 'Final Project', note: 'date to come' },
+    ],
+    draft: true,
+  },
   {
     slug: 'experimental-tools-f26',
     code: 'CIXD 3110/6110',
@@ -43,6 +64,12 @@ export const COURSES: Course[] = [
     adminLinks: [{ label: 'Course Grades', href: '/classes/experimental-tools-f26/final/grades', note: 'only you' }],
   },
 ]
+
+/** "CIXD 3110/6110 · F26", or just the term while the course number is unknown. */
+export const courseLabel = (c: Course) => [c.code, c.term].filter(Boolean).join(' · ')
+
+/** The newest course students can see. */
+export const currentCourse = () => COURSES.find((c) => !c.draft)!
 
 export const coursePath = (c: Course) => `/classes/${c.slug}`
 

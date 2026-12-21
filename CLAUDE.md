@@ -30,7 +30,9 @@ To add a form to a course:
 2. Add its name to the forwarding rule in `vercel.json` and to the dev proxy in `vite.config.ts`.
 3. Add a link in `src/site.ts`.
 
-A new course with forms also needs its own base path in the forms app.
+A new course with forms gets its own settings in the forms app's `lib/course.ts` and its own Vercel deployment of that repo, with `NEXT_PUBLIC_COURSE=<course slug>`; then forward its address here in `vercel.json`.
+
+A course marked `draft: true` in `src/site.ts` shows only to a signed-in admin. `planned` lists work that has no page yet. Remove `draft` to publish the course.
 
 ## Local development
 

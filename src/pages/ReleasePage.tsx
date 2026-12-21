@@ -6,7 +6,7 @@ import Toolbar from '../components/Toolbar'
 import { submitRelease } from '../lib/data'
 import { supabase } from '../lib/supabase'
 import { DONE, INTRO, PLACES, TITLE, choiceLabel } from '../releaseCopy'
-import { COURSES, findCourse } from '../site'
+import { currentCourse, findCourse } from '../site'
 import type { ThemeMode } from '../themes'
 import type { ReleaseInput } from '../types'
 
@@ -22,7 +22,7 @@ interface Props {
  */
 export default function ReleasePage({ themeMode, onToggleTheme }: Props) {
   const params = new URLSearchParams(location.search)
-  const course = findCourse(params.get('course') ?? '') ?? COURSES[0]
+  const course = findCourse(params.get('course') ?? '') ?? currentCourse()
   const term = (params.get('term') ?? 'F26').trim().toUpperCase()
   const [sent, setSent] = useState<ReleaseInput | null>(null)
 

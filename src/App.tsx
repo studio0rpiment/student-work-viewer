@@ -8,6 +8,7 @@ import ReleasePage from './pages/ReleasePage'
 import ReleasesPage from './pages/ReleasesPage'
 import { useRoute } from './hooks/useRoute'
 import { useTheme } from './hooks/useTheme'
+import { useIsAdmin } from './hooks/useIsAdmin'
 import { findCourse } from './site'
 import { findWriting } from './content'
 import WritingPage from './pages/WritingPage'
@@ -17,6 +18,7 @@ import { findDoc } from './content/docs'
 export default function App() {
   const { route, navigate } = useRoute()
   const { theme, toggle } = useTheme()
+  const isAdmin = useIsAdmin()
 
   switch (route.page) {
     case 'admin':
@@ -38,7 +40,7 @@ export default function App() {
     }
     case 'course': {
       const course = findCourse(route.course)
-      if (course) return <HomePage course={course} navigate={navigate} themeMode={theme.mode} onToggleTheme={toggle} />
+      if (course && (!course.draft || isAdmin)) return <HomePage course={course} navigate={navigate} themeMode={theme.mode} onToggleTheme={toggle} />
       return <ClassesPage navigate={navigate} themeMode={theme.mode} onToggleTheme={toggle} />
     }
     default:

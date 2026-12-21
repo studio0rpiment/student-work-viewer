@@ -5,7 +5,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { listShowcases } from '../lib/data'
-import { APP_NAME, coursePath, type Course } from '../site'
+import { APP_NAME, courseLabel, coursePath, type Course } from '../site'
 import { formatDue, type Showcase } from '../types'
 import { WRITINGS } from '../content'
 import type { ThemeMode } from '../themes'
@@ -53,7 +53,8 @@ export default function HomePage({ course, navigate, themeMode, onToggleTheme }:
       <main className="home">
         <header className="home__title">
           <Label className="label--muted label--keep">
-            {course.code} · {course.term}
+            {courseLabel(course)}
+            {course.draft && ' · draft, only you'}
           </Label>
           <h1 className="home__h1">
             {course.title} {course.term}
@@ -89,6 +90,15 @@ export default function HomePage({ course, navigate, themeMode, onToggleTheme }:
                   <span className="home__item-title">{l.label}</span>
                   {l.note && <Label className="label--muted label--keep">{l.note}</Label>}
                 </a>
+              </li>
+            ))}
+          {showcases &&
+            course.planned?.map((p) => (
+              <li key={p.label}>
+                <span className="home__item home__item--planned">
+                  <span className="home__item-title">{p.label}</span>
+                  {p.note && <Label className="label--muted label--keep">{p.note}</Label>}
+                </span>
               </li>
             ))}
         </ul>

@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import Label from '../components/Label'
 import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
-import { COURSES, coursePath } from '../site'
+import { COURSES, courseLabel, coursePath } from '../site'
+import { useIsAdmin } from '../hooks/useIsAdmin'
 import type { ThemeMode } from '../themes'
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
 
 /** Front page: just the list of classes, newest first, each with its term in the title and its code. */
 export default function ClassesPage({ navigate, themeMode, onToggleTheme }: Props) {
+  const isAdmin = useIsAdmin()
+
   useEffect(() => {
     document.title = 'Classes'
   }, [])
@@ -27,7 +30,7 @@ export default function ClassesPage({ navigate, themeMode, onToggleTheme }: Prop
           <h1 className="label label--muted home__label-h1">classes</h1>
         </header>
         <ul className="home__list">
-          {COURSES.map((c) => (
+          {COURSES.filter((c) => isAdmin || !c.draft).map((c) => (
             <li key={c.slug}>
               <a
                 className="home__item"
@@ -41,7 +44,8 @@ export default function ClassesPage({ navigate, themeMode, onToggleTheme }: Prop
                   {c.title} {c.term}
                 </span>
                 <Label className="label--muted label--keep">
-                  {c.code} · {c.term}
+                  {courseLabel(c)}
+                  {c.draft && ' · draft, only you'}
                 </Label>
               </a>
             </li>

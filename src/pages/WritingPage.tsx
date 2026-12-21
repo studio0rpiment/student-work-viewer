@@ -497,9 +497,9 @@ function Packed({ entries, shuffled, draggable }: { entries: MediaEntry[]; shuff
 /* ---------- Final Projects: a box around each project's images, packed; drag to move ---------- */
 
 function Projects({ entries: given }: { entries: ProjectEntry[] }) {
-  // A new order on every visit, the larger projects first so the boxes pack tightly.
+  // A new order on every visit, the larger projects last so more projects show at once.
   const entries = useMemo(
-    () => shuffle(given).sort((a, b) => Number(b.items.length > 1) - Number(a.items.length > 1)),
+    () => shuffle(given).sort((a, b) => a.items.length - b.items.length),
     [given],
   )
   const [open, setOpen] = useState<FlowItem | null>(null)
