@@ -5,7 +5,8 @@ import fiveLevels from './five-levels.entries.json'
 import handDrawn from './hand-drawn.entries.json'
 import variableMachine from './variable-machine.entries.json'
 import greasePencil from './grease-pencil.entries.json'
-import type { LevelsEntry, MediaEntry, PathEntry, PromptsEntry, QuestionsEntry, Writing } from './types'
+import finalProjects from './final-projects.entries.json'
+import type { LevelsEntry, MediaEntry, PathEntry, ProjectEntry, PromptsEntry, QuestionsEntry, Writing } from './types'
 
 /**
  * Written assignments. Briefs are condensed from Lecture Materials F26 in Notion;
@@ -121,6 +122,21 @@ export const WRITINGS: Writing[] = [
       { p: 'Draw a short flipbook animation in Blender with Grease Pencil, frame by frame, and export it as a video.' },
     ],
     entries: greasePencil as MediaEntry[],
+  },
+  {
+    // Only students whose release allows it, credited by first name. Kevin decides on work that uses
+    // other people's film, news or music.
+    slug: 'final-projects',
+    title: 'Final Projects: Student Work',
+    term: 'F26',
+    due_date: '2026-12-15',
+    summary: 'The projects, each with the student’s own words about it.',
+    layout: 'projects',
+    brief: [
+      { p: 'Make a project that grows out of the course: a class, an assignment or a tool. Define the work and the question driving it in a proposal, revise the proposal after the crit, and make the work.' },
+      { p: 'Turn in the work itself, documentation of the process, a record of any AI use, a short statement and a bibliography.' },
+    ],
+    entries: finalProjects as ProjectEntry[],
   },
 ]
 

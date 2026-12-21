@@ -1,0 +1,256 @@
+[
+ {
+  "name": "Abigail",
+  "title": "The Perfect Spiral",
+  "link": "https://the-perfect-spiral.vercel.app/",
+  "items": [
+   {
+    "src": "/work/final-projects/abigail/frame-1.webp",
+    "kind": "image",
+    "caption": "frame 1"
+   },
+   {
+    "src": "/work/final-projects/abigail/frame-2.webp",
+    "kind": "image",
+    "caption": "frame 2"
+   },
+   {
+    "src": "/work/final-projects/abigail/frame-3.webp",
+    "kind": "image",
+    "caption": "frame 3"
+   },
+   {
+    "src": "/work/final-projects/abigail/frame-4.webp",
+    "kind": "image",
+    "caption": "frame 4"
+   },
+   {
+    "src": "/work/final-projects/abigail/frame-5.webp",
+    "kind": "image",
+    "caption": "frame 5"
+   },
+   {
+    "src": "/work/final-projects/abigail/frame-6.webp",
+    "kind": "image",
+    "caption": "frame 6"
+   },
+   {
+    "src": "/work/final-projects/abigail/frame-7.webp",
+    "kind": "image",
+    "caption": "frame 7"
+   },
+   {
+    "src": "/work/final-projects/abigail/site.webp",
+    "kind": "image",
+    "caption": "the website"
+   },
+   {
+    "src": "/work/final-projects/abigail/key.webp",
+    "kind": "image",
+    "caption": "the handwritten key"
+   }
+  ],
+  "textLabel": "statement",
+  "text": "The Perfect Spiral asks: In a world that prioritizes AI, how can a hand-drawn map make its hidden environmental costs visible and urgent? The hand-drawn map and key were inspired by the Dear Data Project, which allowed data to feel personal and urgent, rather than technical. The idea of tracking a single AI question comes from “Surveillance Capitalism,” where companies track human data to predict our behaviors, hidden from us. I wanted to flip this by tracking AI’s hidden costs instead. Following the question’s journey from my laptop, through data centers, and into the environment, a journey repeated by millions of users, was inspired by Anatomy of an AI System, which shows that AI is a physical system and not just something weightless “in the cloud.” The idea of a spiral came from humanity’s endless obsession with making the world perfect through AI.\n\nThe map is made up of seven spirals in a row that grow bigger and spin faster as data centers rapidly expand over time, increasing their environmental impacts. At the center of each spiral is the environment, shown as a green shape that slowly drains and shrinks. Each color represents one of AI’s seven impacts (land, energy, water, materials, labor, e-waste, emissions), and the amount of each color is based on research about which impacts have grown over time. Around the environment, a black circle represents the environment’s limits, which grow thicker and push back against AI’s impact until they can no longer hold back and finally break. The handwritten key explains how to read the map, while the website brings together the map, key, write-up, process drafts, and sources.\n\nThrough making this map, I found that a perfect black circle, rather than a squiggly one, was more cohesive with the other spirals and made the environment’s limit appear strong and stable, until AI pushes far enough to break it. I also switched from paper to Procreate, since paper drafts made it challenging to create a polished look. After the crit, I made each spiral spin faster than the one before it, showing how AI’s impact speeds up over time. I also used research to recolor the spirals, focusing on which impacts have grown the most over time while keeping the map general, since my goal was to show the overall pattern of AI’s impact rather than a specific data center or place. Through research, I learned that impacts like materials and labor are often hidden because they are less visible and difficult to track.",
+  "process": "The “Process Drafts” section of my website includes screenshots of my sketches and iterations. After the crit and my revised proposal, I decided to draw my map and key in Procreate instead of paper for a more finalized look. For my map, I changed from one big spiral to a row of spirals getting bigger, visualizing the process of AI taking over the environment. Following feedback from the crit, I made the spirals spin progressively faster, reflecting AI’s speed and growth over time. Also, instead of using exact data, I researched which of AI’s impacts were greatest and have grown the most over time. Based on the research, I recolored frames 5–7 to reflect that change. Lastly, I added a “Behind the Colors” section to the website that explains how the colors are based on the research, along with two new sources.\n\n\n\nI used Claude to help me build the basic website with HTML and CSS. I have made, and continue to make, my own design changes to the website. For the layout, I decided the order and had Claude set up the sections and columns. But I continued to adjust the size, alignment, and spacing of each section. For my “Behind the Spiral” section, I didn’t like how the majority of the paragraphs had hanging words at the end, so Claude kept on proposing justified text and other options. But I rejected that approach as it created awkward gaps, so I asked it again to adjust the column width multiple times until it looked right. For the “Process Drafts” section, I wanted viewers to see my drafts up close without having to leave the tab. So, Claude suggested a scrolling row that allowed the viewer to click to enlarge, which I kept. Lastly, after the crit suggested showing AI’s speed, Claude showed me how to animate the spirals, where each one spins faster than the one before it.",
+  "processItems": [
+   {
+    "src": "/work/final-projects/abigail/draft-1.webp",
+    "kind": "image",
+    "caption": "draft 1"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-2.webp",
+    "kind": "image",
+    "caption": "draft 2"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-3.webp",
+    "kind": "image",
+    "caption": "draft 3"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-4.webp",
+    "kind": "image",
+    "caption": "draft 4"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-5.webp",
+    "kind": "image",
+    "caption": "draft 5"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-6.webp",
+    "kind": "image",
+    "caption": "draft 6"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-7.webp",
+    "kind": "image",
+    "caption": "draft 7"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-8.webp",
+    "kind": "image",
+    "caption": "draft 8"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-9.webp",
+    "kind": "image",
+    "caption": "draft 9"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-10.webp",
+    "kind": "image",
+    "caption": "draft 10"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-11.webp",
+    "kind": "image",
+    "caption": "draft 11"
+   },
+   {
+    "src": "/work/final-projects/abigail/draft-12.webp",
+    "kind": "image",
+    "caption": "draft 12"
+   }
+  ]
+ },
+ {
+  "name": "Arisha",
+  "title": "Barbie on the Zune",
+  "items": [
+   {
+    "src": "/work/final-projects/arisha/animation.mp4",
+    "kind": "video",
+    "caption": "the animation"
+   }
+  ],
+  "textLabel": "where the project comes from",
+  "text": "Born in 2006, I definitely grew up in a tech-heavy world as a child, but 20 years later, it feels less avoidable for youth and substantially more all-encompassing. This animation demonstrates a couple of things, but primarily acts as a more personal, nostalgic art piece. I have fond memories of watching movies my dad would download for me on his old Zune model and how magical it felt that an entire animated movie could exist on such a tiny little screen. The significance of Barbie Mariposa itself is something I’ll save for another project, but it seemed fitting that the 3D medium this piece is in mimics the film. Throughout this class, we’ve done a lot of reflecting on the advancements of technology and AI, and with such novel inventions coming out so quickly and with such grandeur, I wonder how that similar sense of innocent magic stays alive.",
+  "process": "I used Blender to make this project, and truthfully, while the option to use an MCP was available, I was still trying to grasp the fundamentals of the software itself, seeing what worked and what didn’t. I think back to some of the earlier questions we had in this course about how the nuances of developing taste may lie in the process of learning and doing, and I didn’t run into any issues that made me feel like I was drowning too much, so I opted out for now.\n\nThe initial question in my revised proposal was to see if I could successfully combine 2D and 3D animation, but after working through a whole Blender project, I think the question I forgot to consider is if I could successfully translate my 2D sketch into 3D in the first place (the answer is yes!). I couldn’t find a free HDRI file I liked for the background, but I did find a night-sky PNG that fit the bill, so I suppose that counts as incorporating a 2D element. The bulk of my resources came from our Blender lessons in class and miscellaneous tutorials on YouTube.\n\nIt took me a little bit of time to understand the basics of a mesh and how to shape my figure, but the mirror modifier simplified the process significantly. For the arms, I bent hollowed-out cylinders and attempted to use a PBR sweater texture, but Blender kept crashing, so I settled for just a flat image texture. For the hair, I overlapped another spherical mesh onto the head and used the sculpting tools to brush it out into something that hopefully resembles hair.\n\nThe main technical issue I ran into was regarding the Zune glitching between different colors in my final render- it’s something I honestly didn’t realize was happening until I was several frames into my exporting process, so I decided to let it be for now (but it’s something I’ll try and troubleshoot in the future). The other part I initially struggled with was figuring out what settings would be optimal for my computer and getting my final output (there was a chance this animation would’ve genuinely taken a week to render…). I used Claude to ask for guidance on this, giving it information on how many frames I was hoping to incorporate and to what degree of quality.\n\nThe Zune model was downloaded from here (https://skfb.ly/6rP7W), as a 3Ds file (I did a bit of finagling to apply the video screen onto the model through nodes, but that’s probably where one of my pain points lies, given the final render).\n\nI compiled all my PNGs into a video file in CapCut and stitched it together there, adding music and some texture overlays.\n\nPart of my proposal also aimed to test and see if I can upload my 3D models onto a live website, but transparently speaking, I spent too much time on the animation itself; I’m forgoing that portion for now :( [will probably test to see if I can do that in the next few days, will upload documentation of that later]."
+ },
+ {
+  "name": "Daon",
+  "title": "Jeol: Bow to Enter the Anchae",
+  "link": "https://jeol-bow.vercel.app/",
+  "items": [
+   {
+    "src": "/work/final-projects/daon/site.webp",
+    "kind": "image",
+    "caption": "the website"
+   },
+   {
+    "src": "/work/final-projects/daon/anchae.webp",
+    "kind": "image",
+    "caption": "the anchae"
+   },
+   {
+    "src": "/work/final-projects/daon/standing.webp",
+    "kind": "image",
+    "caption": "example character, hands joined"
+   },
+   {
+    "src": "/work/final-projects/daon/bowing.webp",
+    "kind": "image",
+    "caption": "example character, bowing"
+   },
+   {
+    "src": "/work/final-projects/daon/elder.webp",
+    "kind": "image",
+    "caption": "the elder"
+   }
+  ],
+  "textLabel": "statement",
+  "text": "Jeol (절) starts from a small question: how do you show respect in a culture whose code you do not share? Before building my master's thesis, an interaction piece based on touch-screen body-pose capture, I wanted a small precedent that tests whether people can learn a ritual with their bodies before they read about it.\n\nThe project has two driving questions. The experience question: if people do a cultural ritual with their bodies before reading about it, does the way a first-time learner understands it change, and can this format immerse someone meeting the culture for the first time? The technical question: can an in-browser pose model tell a real bow from a nod or a stretch well enough that it feels fair?\n\nFirst, a bow is harder to define than I assumed. My first rules were tuned for a full-body side view. With a frontal, upper-body webcam the face moves toward the camera, so I redesigned the images, and the thresholds still need tuning on a real webcam. I use joined hands (gongsu) to separate a bow from a nod, and I added coaching messages such as \"손이 풀렸어요\" so a failed bow is explained instead of silently ignored. A front webcam cannot see which hand is on top, so the pop-up teaches that custom but the game does not check it. The game can only judge what the camera can see.\n\nSecond, research changed the content. The money custom may be newer than the bow: the earliest confirmed written record I found is from 1925. I dropped a claim about where the bow came from because I could not source it, so the pop-up says less, but every line has a source.\n\nThird, my tool plan shrank. I planned a self-built Korean culture MCP server and several skills. For a site this small, sourced text written by hand and rules in code were enough. The AI image tool needed the most care: one image at a time worked, and a mid-bow image lost the character's topknot, so I used two poses.\n\nI first tested the rules with automated tests and a simulated camera, and later had a few friends try the site in practice. They followed the motions well by looking at the example images. I cannot tell yet whether they learned the meaning of the bow, but it was easy for them to follow along. Next, I will log real bows, nods, and stretches in different lighting and at different distances, and ask players, with consent, what they understood and felt.",
+  "process": "1. Sketch. Notebook storyboard with three beats: a camera screen with an example character (\"follow me\"), an elder in the anchae handing over money, and a pop-up on what jeol is.\n\n2. References. Ring Fit and Just Dance for the example-and-imitate format. Chaekgeori became the background of the Anchae scene and the pop-up banner.\n\n3. Mock-ups. A flat SVG mock-up of screens, then an AI-image version; a 3D-style reference screen showed the layout I wanted. I chose a flat, minhwa-like illustration with generated cut-outs over a 3D look, and rebuilt screen 2 in that layout.\n\n4. Bow recognition. MediaPipe pose model with the bow as a state machine in src/bow.js (hands, down, hold, rise)\n\n5. Camera angle. I decided the webcam is frontal and shows only the upper body. The example images were regenerated as a front-facing, waist-up character; thresholds still need real-webcam tuning.\n\n6. Camera bug. The camera view stayed black after Start camera: a CSS rule made the placeholder ignore the hidden attribute and cover the video. Afterward, I fixed with a global [hidden] rule.\n\n7. Hands and feedback. Added hand tracking and coaching messages (\"손이 풀렸어요\", \"조금 더 천천히\")\n\n8. Buttons. Start camera, Click mode, Hold to bow. Added Stop camera; removed the test-video and Reset buttons.\n\n9. Pop-up. A first version was long, bilingual and read like a document; I asked for a short, English-only version, then for one with images. Final pop-up: Chaekgeori banner, three illustrated bow steps, two cards"
+ },
+ {
+  "name": "Jet",
+  "title": "The state, the organizer, and technology",
+  "items": [
+   {
+    "src": "/work/final-projects/jet/animation.mp4",
+    "kind": "video",
+    "caption": "the animation"
+   }
+  ],
+  "textLabel": "statement",
+  "text": "Historically, propaganda has been born out of printmaking styles. Before the advent of computer technologies like Photoshop and digital printers, artists had to rely on tools like screenprinting or lithography to batch produce products. Now, we can print as much as we want from digital sources. 3D printing is one of the most extreme versions of that idea, because it is one of the few ways we’ve created to transform digital files into tactile, physical forms.\n\nI want to create a 3D call to action that pulls inspiration from traditional political propaganda practices while questioning the ways the state engages with organizers. My intention in transitioning this presentation from 2D to 3D is to highlight the shifts in how people engage with propaganda. The presentation will pull from the sci fi trope of 3D holograms as vessels for information rather than the phone. My 3D model is to the poster what the hologram is to the screen.\n\nMy plan is to explore the relationship between people and the state. How have societal shifts and technological advancements changed the way people engage with the government? How has the government used technology to adapt their practices around surveillance and repression? How has the state changed in its philosophy around aggression? How have grassroots organizing movements had to adjust their tactics based on these changes? How has organizing changed based on societal shifts unrelated to the government?"
+ },
+ {
+  "name": "Nicole",
+  "title": "Anatomy of a Record Player",
+  "link": "https://nbecerra04.github.io/Anatomy_of_a_Record_Player/",
+  "items": [
+   {
+    "src": "/work/final-projects/nicole/site.webp",
+    "kind": "image",
+    "caption": "the interactive website"
+   }
+  ],
+  "textLabel": "concept",
+  "text": "One piece of technology that I never understood how it worked was a record player. The mechanisms of how sound is produced is a highly complex process that is often hard to visualize since it is turning physical vibrations into sound.\n\nThe aim with my final project is to explore this piece of technology that has been around since the late 1800s, understand how it works, and use the information I have gathered to compose an easy-to-understand visual map using Blender and Adobe Illustrator.",
+  "processItems": [
+   {
+    "src": "/work/final-projects/nicole/first-revision.webp",
+    "kind": "image",
+    "caption": "first revision"
+   }
+  ]
+ },
+ {
+  "name": "Radhia",
+  "title": "Mawazo",
+  "link": "https://adamradhia1.github.io/Mawazo/index.html",
+  "items": [
+   {
+    "src": "/work/final-projects/radhia/site.webp",
+    "kind": "image",
+    "caption": "the website"
+   }
+  ],
+  "textLabel": "where Mawazo comes from",
+  "text": "Mawazo comes from a problem I from deciding what my proposal for this assignment should be. So I decided to build the tool I needed.\n\nThat experience became the question driving the project: how might a tool help someone move from a blank page to an idea, in their own language, without replacing their creativity?\n\nMawazo is my answer. It is a website for creative blocks, and it also works as a widget, so you can shape an idea without opening the site. The name means a lot to me because its in Kiswahili. In Kiswahili, mawazo means ideas, thoughts. I did train and design Mawazo to be aware of African inspirations in art and music. She knows what her name means, speaks Kiswahili with Swahili speakers ( Still in training), answers with detail, and can take you to her website to see her visual results. I wanted to build a site that offers an optional Swahili-speaking model widget, because many Africans do not have technology that centers them and their language. The model is still a work in progress.\n\nWhat I found out is that building this was much harder than I expected. Training the model taught me how sensitive it is and how much information it already carries. Small changes in my instructions changed how she answered, and I was not shaping a blank slate so much as steering something that already knew a great deal. Getting her to speak with depth, in the right voice and the right language, took patient testing.\n\nI also tried cloning my own voice so Mawazo could speak with people out loud. I had to step back from that idea. It took far more time than I had, and it was difficult to produce a clone that sounded right and responded properly. Letting it go was necessary to meet the deadline but I will be working to improve its Kiswahili language capabilities in audio and text.\n\nI came away with a clearer view of designing with AI. A model is not a material you simply pour ideas into. It has its own weight, and good design means testing it, listening to what it does, and being honest about its limits.",
+  "process": "Designing. All designs were made in Figma and then transferred to VSCode. Widget, logo for the app and the website and all its pages\n\nTransfer design to VS Code. I got multiple Apis for this site. Upsplash, MOMA, itunes,\n\nActivating widget. Here I was able to create an app to activate the widget on the desktop using Ollama.\n\nTraining the widget. This took a while because I closed the terminal for a while and realized that was causing the lack of response from the local host site I was using to train the Mawazo widget. I had claude help me train the Mawazo model as well.\n\nThe widget. The widget now can live on the desktop and can be activated from the dashboard. With or without Ollama the widget will work\n\nAI tools. I used Claude Ai for the majority of the coding, and regular web Claude to help me figure out the model training site. Claude Ai and Figma are connected to my VScode. They assisted me with transferring designs and debugging as well as. There were times I couldnt get the training site to respond with terminal. Clause Ai via VSCode also helped me train my model and run tests based off my written instructions."
+ },
+ {
+  "name": "Sawyer",
+  "title": "Seamless Modifiers",
+  "items": [
+   {
+    "src": "/work/final-projects/sawyer/demo.mp4",
+    "kind": "video",
+    "caption": "the demo"
+   }
+  ],
+  "textLabel": "statement",
+  "text": "What if users retained personal agency in agent-driven iteration?\n\nMy final project idea revolves around agentic workflows in design. With Seamless, I wanted to see how I could integrate an agent into my own design flow and still have room to exercise my taste once it made a change. I was mainly interested in what happens after the agent responds. I can usually tell when a heading feels too big once I see it on the page, even if I couldn't have told the agent the exact size I wanted beforehand.\n\nMy first idea for the AI side was a rotary dial that flipped through whole layout variations, but it ended up feeling very imprecise. If I liked the heading in one version and the card spacing in another, there was no way to keep both with the dial. Instead, I made it a bit more direct: the agent can make a more generalized change to things like the layout, and then the chat turns into a Modifiers panel for what it touched. If the title feels too big, I can move the title slider and keep the layout the agent made. I can also edit more advanced things like gradients, more complicated layouts, etc. If I want a control for something else the agent changed, I can ask for it from the panel.\n\nWhen I tried testing this out on my portfolio, some of the controls moved without changing anything on the page, as my existing CSS was overriding some of the styles the agent was trying to change. That made me pay more attention to which controls should show up in the first place. The panel now checks whether it can actually apply a modifier to the page before showing it. I think AI design tools should give control to developers and designers. For me, that includes being able to try an agent's suggestion on my own site and decide how much of it I actually want to keep, so that’s something I can fit directly into the interface.",
+  "process": "I wanted to see how much control I'd still have over a design after asking an agent to change it. Seamless moved from model and API-key setup to chatting with an installed coding agent on the live page so that it felt a bit more like the user was in control. I tried a rotary dial for whole layouts, then ended up settling on a Modifiers panel entirely within the agentic space so I could keep the layout and change just the heading or spacing. I think going forward with my thesis I’d like to feel more like that panel is a bit more prominent, maybe center it, have it come up from the dock? It’s something to think about for me.\n\nI used T3 Code to iterate on the agent flow with Claude and Codex, and Codex recorded the Modifiers demo with a scripted reply. Inside Seamless, the chat sends page context to agents like Codex via their CLI or an MCP connection, then turns editable parts of their changes into live controls.",
+  "processItems": [
+   {
+    "src": "/work/final-projects/sawyer/rotary-dial.webp",
+    "kind": "image",
+    "caption": "8 December: the rotary dial for whole layouts"
+   },
+   {
+    "src": "/work/final-projects/sawyer/single-controls.webp",
+    "kind": "image",
+    "caption": "8 December: controls for single properties"
+   }
+  ]
+ },
+ {
+  "name": "Sonia",
+  "title": "All the Worlds Inside Us: Dream Translator",
+  "items": [
+   {
+    "src": "/work/final-projects/sonia/trailer.mp4",
+    "kind": "video",
+    "caption": "the trailer"
+   }
+  ],
+  "textLabel": "concept",
+  "text": "This is the trailer for my thesis design, ALL THE WORLDS INSIDE US: Dream Translator. The journey begins with fragments of dreams drifting out from a diary resting on a cabinet, as if memories are slowly escaping from the pages. Each drawer represents a different stage of life, holding the dreams and memories we have quietly stored within our minds.\n\nThe alarm clock and the glass are familiar objects we reach for before going to bed, everyday rituals that mark the transition from wakefulness to sleep. As time passes, these objects gradually sink into the floor, symbolizing our descent into sleep. The familiar world begins to fade beneath us, and we slowly drift into the mysterious inner worlds that unfold each night: our dreams."
+ }
+]

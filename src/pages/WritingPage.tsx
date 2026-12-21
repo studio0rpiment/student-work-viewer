@@ -8,7 +8,7 @@ import Toolbar from '../components/Toolbar'
 import { APP_NAME, courseForTerm } from '../site'
 import { formatDue } from '../types'
 import type { ThemeMode } from '../themes'
-import type { BriefBlock, LevelsEntry, MediaEntry, MediaItem, PathEntry, PromptsEntry, QuestionsEntry, Writing } from '../content/types'
+import type { BriefBlock, LevelsEntry, MediaEntry, MediaItem, PathEntry, ProjectEntry, PromptsEntry, QuestionsEntry, Writing } from '../content/types'
 
 interface Props {
   writing: Writing
@@ -43,6 +43,7 @@ export default function WritingPage({ writing, navigate, themeMode, onToggleThem
         {writing.layout === 'prompts' && <Prompts entries={writing.entries} />}
         {writing.layout === 'levels' && <Levels entries={writing.entries} />}
         {writing.layout === 'media' && <Media entries={writing.entries} />}
+        {writing.layout === 'projects' && <Projects entries={writing.entries} />}
         {writing.layout === 'packed' && <Packed entries={writing.entries} shuffled={writing.shuffled} draggable={writing.draggable} />}
       </main>
     </div>
@@ -478,6 +479,63 @@ function Packed({ entries, shuffled, draggable }: { entries: MediaEntry[]; shuff
   return (
     <>
       <MediaFlow items={items} onSelect={setOpen} draggable={draggable} />
+      {open && (
+        <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
+          {open.kind === 'video' ? (
+            <video src={open.src} muted loop autoPlay playsInline controls />
+          ) : (
+            <img src={open.src} alt={open.who} />
+          )}
+          <p className="label label--muted label--keep">{open.who} · click or esc to close</p>
+        </div>
+      )}
+    </>
+  )
+}
+
+/* ---------- Final Projects: the work, then the student's own words ---------- */
+
+function Projects({ entries: given }: { entries: ProjectEntry[] }) {
+  const entries = useMemo(() => shuffle(given), [given])
+  const [open, setOpen] = useState<FlowItem | null>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const flow = (items: MediaItem[], tile: number) => (
+    <MediaFlow items={items.map((i) => ({ ...i, who: i.caption ?? '' }))} tile={tile} onSelect={setOpen} />
+  )
+
+  return (
+    <>
+      {entries.map((e) => (
+        <section key={e.name} className="writing__section media-entry project">
+          <h2 className="writing__h2">
+            <span className="label--student">{e.name}</span>
+            <span> · {e.title}</span>
+          </h2>
+          {e.link && (
+            <a className="label label--link" href={e.link} target="_blank" rel="noreferrer">
+              open the website
+            </a>
+          )}
+          {flow(e.items, e.items.length === 1 ? 40 : 18)}
+          <div className="project__text">
+            <Label className="label--muted">{e.textLabel}</Label>
+            <Long text={e.text} limit={520} />
+            {(e.process || e.processItems) && (
+              <Disclose label="process">
+                {e.process && <Text>{e.process}</Text>}
+                {e.processItems && flow(e.processItems, 14)}
+              </Disclose>
+            )}
+          </div>
+        </section>
+      ))}
       {open && (
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
           {open.kind === 'video' ? (

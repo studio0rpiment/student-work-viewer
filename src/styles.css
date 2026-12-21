@@ -619,6 +619,9 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: po
 .media-flow__drag .tile__img { pointer-events: none; -webkit-user-drag: none; }
 /* Hand Drawn: each person's work packed inside their own section. */
 .media-entry .media-flow { margin: 1.25rem 0 0; }
+/* Final Projects: the student's words under the work, at a reading width. */
+.project__text { margin-top: 1.5rem; max-width: 48rem; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.6; }
+.project__text p { margin: 0 0 0.6rem; }
 .lightbox__svg { width: min(80vw, 60rem); height: 75vh; background: var(--line); mask: center / contain no-repeat; -webkit-mask: center / contain no-repeat; }
 
 /* ---- course documents (final proposal): the midterm's layout ----

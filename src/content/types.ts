@@ -75,12 +75,26 @@ export interface MediaEntry {
   solo?: { name: string; items: MediaItem[] }[]
 }
 
+/** Final Projects: the work, a link to it when it is online, and the student's own words about it. */
+export interface ProjectEntry {
+  name: string
+  title: string
+  link?: string
+  items: MediaItem[]
+  /** What the student called this text: statement, concept … */
+  textLabel: string
+  text: string
+  process?: string
+  processItems?: MediaItem[]
+}
+
 export type Writing =
   | (WritingBase & { layout: 'questions'; entries: QuestionsEntry[] })
   | (WritingBase & { layout: 'path'; entries: PathEntry[] })
   | (WritingBase & { layout: 'prompts'; entries: PromptsEntry[] })
   | (WritingBase & { layout: 'levels'; entries: LevelsEntry[] })
   | (WritingBase & { layout: 'media'; entries: MediaEntry[] })
+  | (WritingBase & { layout: 'projects'; entries: ProjectEntry[] })
   /** Same data as media, but everything packed together at its own shape, like the knolling page. */
   | (WritingBase & {
       layout: 'packed'
