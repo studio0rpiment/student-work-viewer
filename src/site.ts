@@ -42,6 +42,7 @@ export const COURSES: Course[] = [
     title: 'Prototyping',
     term: 'SP27',
     links: [],
+    adminLinks: [{ label: 'Course Grades', href: '/classes/prototyping-sp27/final/grades', note: 'only you' }],
     planned: [
       ...Array.from({ length: 5 }, (_, i) => ({ label: `Deliverable ${i + 1}`, note: 'date to come' })),
       { label: 'Midterm', note: 'date to come' },

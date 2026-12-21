@@ -3,6 +3,9 @@
     { "source": "/classes/experimental-tools-f26/:form(midterm|meet|final)", "destination": "https://assessment-forms.vercel.app/classes/experimental-tools-f26/:form" },
     { "source": "/classes/experimental-tools-f26/:form(midterm|meet|final)/:path*", "destination": "https://assessment-forms.vercel.app/classes/experimental-tools-f26/:form/:path*" },
     { "source": "/classes/experimental-tools-f26/:dir(_next|api)/:path*", "destination": "https://assessment-forms.vercel.app/classes/experimental-tools-f26/:dir/:path*" },
+    { "source": "/classes/prototyping-sp27/:form(midterm|final)", "destination": "https://assessment-forms-prototyping.vercel.app/classes/prototyping-sp27/:form" },
+    { "source": "/classes/prototyping-sp27/:form(midterm|final)/:path*", "destination": "https://assessment-forms-prototyping.vercel.app/classes/prototyping-sp27/:form/:path*" },
+    { "source": "/classes/prototyping-sp27/:dir(_next|api)/:path*", "destination": "https://assessment-forms-prototyping.vercel.app/classes/prototyping-sp27/:dir/:path*" },
     { "source": "/((?!sites/).*)", "destination": "/index.html" }
   ]
 }
