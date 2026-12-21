@@ -20,6 +20,8 @@ export interface Course {
   description?: string
   /** Extra links on the course page (forms, assessments), listed under the showcases. */
   links: CourseLink[]
+  /** Links shown only to a signed-in admin (/edit). The pages they open check the sign-in themselves. */
+  adminLinks?: CourseLink[]
 }
 
 /**
@@ -38,6 +40,7 @@ export const COURSES: Course[] = [
       { label: 'Midterm', href: '/classes/experimental-tools-f26/midterm', note: '20 november F26' },
       { label: 'Final Project', href: '/classes/experimental-tools-f26/final-proposal', note: '15 december F26' },
     ],
+    adminLinks: [{ label: 'Course Grades', href: '/classes/experimental-tools-f26/final/grades', note: 'only you' }],
   },
 ]
 

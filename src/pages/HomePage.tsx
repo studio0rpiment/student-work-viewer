@@ -3,6 +3,7 @@ import Disclose from '../components/Disclose'
 import Label from '../components/Label'
 import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
+import { useIsAdmin } from '../hooks/useIsAdmin'
 import { listShowcases } from '../lib/data'
 import { APP_NAME, coursePath, type Course } from '../site'
 import { formatDue, type Showcase } from '../types'
@@ -40,6 +41,8 @@ export default function HomePage({ course, navigate, themeMode, onToggleTheme }:
       .catch((e: Error) => setError(e.message))
   }, [course])
 
+  const isAdmin = useIsAdmin()
+  const links = isAdmin ? [...course.links, ...(course.adminLinks ?? [])] : course.links
   const base = coursePath(course)
 
   return (
@@ -80,7 +83,7 @@ export default function HomePage({ course, navigate, themeMode, onToggleTheme }:
           ))}
           {/* These live in other apps (the forms), so they are full page loads. */}
           {showcases &&
-            course.links.map((l) => (
+            links.map((l) => (
               <li key={l.href}>
                 <a className="home__item" href={l.href}>
                   <span className="home__item-title">{l.label}</span>
