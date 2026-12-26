@@ -93,11 +93,12 @@ export default function HomePage({ course, navigate, themeMode, onToggleTheme }:
               </li>
             ))}
           {showcases &&
+            isAdmin &&
             course.planned?.map((p) => (
               <li key={p.label}>
                 <span className="home__item home__item--planned">
                   <span className="home__item-title">{p.label}</span>
-                  {p.note && <Label className="label--muted label--keep">{p.note}</Label>}
+                  <Label className="label--muted label--keep">{[p.note, 'only you'].filter(Boolean).join(' · ')}</Label>
                 </span>
               </li>
             ))}

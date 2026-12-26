@@ -32,7 +32,7 @@ To add a form to a course:
 
 A new course with forms gets its own settings in the forms app's `lib/course.ts` and its own Vercel deployment of that repo, with `NEXT_PUBLIC_COURSE=<course slug>`; then forward its address here in `vercel.json`.
 
-A course marked `draft: true` in `src/site.ts` shows only to a signed-in admin. `planned` lists work that has no page yet. Remove `draft` to publish the course.
+A course marked `draft: true` in `src/site.ts` shows only to a signed-in admin. `planned` lists work that has no page yet, for the admin only. Remove `draft` to publish the course.
 
 ## Local development
 

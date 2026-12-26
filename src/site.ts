@@ -23,7 +23,7 @@ export interface Course {
   links: CourseLink[]
   /** Links shown only to a signed-in admin (/edit). The pages they open check the sign-in themselves. */
   adminLinks?: CourseLink[]
-  /** Work that is planned but has no page yet: listed without a link. Take an item out once its page exists. */
+  /** Work that is planned but has no page yet: listed without a link, for a signed-in admin only. Take an item out once its page exists. */
   planned?: { label: string; note?: string }[]
   /** Only a signed-in admin sees the course. Remove this to publish it. */
   draft?: boolean
@@ -49,7 +49,6 @@ export const COURSES: Course[] = [
       ...Array.from({ length: 5 }, (_, i) => ({ label: `Deliverable ${i + 6}`, note: 'date to come' })),
       { label: 'Final Project', note: 'date to come' },
     ],
-    draft: true,
   },
   {
     slug: 'experimental-tools-f26',
@@ -69,8 +68,8 @@ export const COURSES: Course[] = [
 /** "CIXD 3110/6110 · F26", or just the term while the course number is unknown. */
 export const courseLabel = (c: Course) => [c.code, c.term].filter(Boolean).join(' · ')
 
-/** The newest course students can see. */
-export const currentCourse = () => COURSES.find((c) => !c.draft)!
+/** The course a release is for when its link names none: the newest public one with a course number, since the release records the number. */
+export const currentCourse = () => COURSES.find((c) => !c.draft && c.code)!
 
 export const coursePath = (c: Course) => `/classes/${c.slug}`
 
