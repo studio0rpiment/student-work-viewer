@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import HomeLink from '../components/HomeLink'
 import Label from '../components/Label'
 import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
-import { getPrivateWork, signPaths, type PrivateCourse, type PrivatePage, type PrivateWork } from '../lib/privateCourses'
+import { getPrivateWork, listFullPrivateWork, signPaths, type PrivateCourse, type PrivateFile, type PrivatePage } from '../lib/privateCourses'
 import { APP_NAME } from '../site'
 import type { ThemeMode } from '../themes'
+import { formatDue } from '../types'
 
 interface Props {
   course: PrivateCourse
@@ -15,12 +16,48 @@ interface Props {
   onToggleTheme: () => void
 }
 
+/** What the page shows: one person's assignments, or one assignment's people. */
+interface View {
+  title: string
+  meta: string
+  intro: PrivateFile[]
+  sections: { slug: string | null; title: string; note?: string | null; files: PrivateFile[] }[]
+}
+
+/** The address names an assignment or a person; assignments are looked up first. */
+async function load(course: PrivateCourse, slug: string): Promise<View | null> {
+  const assignment = course.assignments.find((a) => a.slug === slug)
+  if (assignment) {
+    const all = await listFullPrivateWork(course.slug)
+    return {
+      title: assignment.title,
+      meta: formatDue({ due_date: assignment.date, term: course.term }),
+      intro: [],
+      sections: all.flatMap((w) => {
+        const s = w.sections.find((x) => x.title === assignment.title)
+        return s ? [{ slug: w.slug, title: w.name, note: w.title, files: s.files }] : []
+      }),
+    }
+  }
+  const w = await getPrivateWork(course.slug, slug)
+  return (
+    w && {
+      title: w.title ?? w.name,
+      meta: w.title ? w.name : '',
+      intro: w.sections.filter((s) => !s.title).flatMap((s) => s.files),
+      sections: w.sections
+        .filter((s) => s.title)
+        .map((s) => ({ slug: course.assignments.find((a) => a.title === s.title)?.slug ?? null, title: s.title, files: s.files })),
+    }
+  )
+}
+
 const small = (p: PrivatePage) => `${p.src}-s.webp`
 const large = (p: PrivatePage) => `${p.src}.webp`
 
-/** One person's work in a private course: the final work first, then the semester's, each file as its pages in order. */
+/** Work in a private course, by person (the final work first) or by assignment, each file as its pages in order. */
 export default function PrivateWorkPage({ course, slug, navigate, themeMode, onToggleTheme }: Props) {
-  const [work, setWork] = useState<PrivateWork | null>(null)
+  const [work, setWork] = useState<View | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [urls, setUrls] = useState<Record<string, string>>({})
   /** The open page: its file's pages and its place among them. */
@@ -32,7 +69,8 @@ export default function PrivateWorkPage({ course, slug, navigate, themeMode, onT
     let live = true
     setWork(null)
     setMessage(null)
-    getPrivateWork(course.slug, slug)
+    window.scrollTo(0, 0)
+    load(course, slug)
       .then((w) => {
         if (!live) return
         setWork(w)
@@ -42,10 +80,10 @@ export default function PrivateWorkPage({ course, slug, navigate, themeMode, onT
     return () => {
       live = false
     }
-  }, [course.slug, slug])
+  }, [course, slug])
 
   useEffect(() => {
-    document.title = `${work ? (work.title ?? work.name) : course.title} — ${APP_NAME}`
+    document.title = `${work?.title ?? course.title} — ${APP_NAME}`
   }, [work, course.title])
 
   const sign = useCallback(() => {
@@ -89,11 +127,6 @@ export default function PrivateWorkPage({ course, slug, navigate, themeMode, onT
     return () => window.removeEventListener('keydown', onKey)
   }, [open, step])
 
-  const [intro, sections] = useMemo(
-    () => [work?.sections.find((s) => !s.title), work?.sections.filter((s) => s.title) ?? []],
-    [work],
-  )
-
   return (
     <div className="writing-page">
       <HomeLink course={{ ...course, description: undefined, links: [] }} navigate={navigate} />
@@ -104,14 +137,30 @@ export default function PrivateWorkPage({ course, slug, navigate, themeMode, onT
         {message && <Label className="label--muted">{message}</Label>}
         {work && (
           <header className="writing__head">
-            <h1 className="home__h1">{work.title ?? work.name}</h1>
-            <Label className="label--muted label--keep">{[work.title && work.name, 'private, only you'].filter(Boolean).join(' · ')}</Label>
-            {intro?.files.map((f, i) => <PlainText key={i} text={f.text ?? ''} />)}
+            <h1 className="home__h1">{work.title}</h1>
+            <Label className="label--muted label--keep">{[work.meta, 'private, only you'].filter(Boolean).join(' · ')}</Label>
+            {work.intro.map((f, i) => <PlainText key={i} text={f.text ?? ''} />)}
           </header>
         )}
-        {sections.map((s) => (
+        {work?.sections.map((s) => (
           <section key={s.title} className="writing__section">
-            <h2 className="writing__h2">{s.title}</h2>
+            <h2 className="writing__h2 private-h2">
+              {s.slug ? (
+                <a
+                  className="label label--link label--keep"
+                  href={`/classes/${course.slug}/${s.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigate(`/classes/${course.slug}/${s.slug}`)
+                  }}
+                >
+                  {s.title}
+                </a>
+              ) : (
+                <Label className="label--keep">{s.title}</Label>
+              )}
+              {s.note && <Label className="label--muted label--keep">{s.note}</Label>}
+            </h2>
             {s.files.map((f, i) => (
               <div key={i} className="private-file">
                 {(f.label || f.link) && (

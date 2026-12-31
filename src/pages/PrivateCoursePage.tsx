@@ -5,6 +5,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
 import { listPrivateWork, type PrivateCourse, type PrivateWork } from '../lib/privateCourses'
 import { APP_NAME } from '../site'
+import { formatDue } from '../types'
 import type { ThemeMode } from '../themes'
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
   onToggleTheme: () => void
 }
 
-/** A private course: laid out as the other course pages, but its list is the people and their projects. */
+/** A private course: its assignments by date, as on the other course pages, then the people and their projects. */
 export default function PrivateCoursePage({ course, navigate, themeMode, onToggleTheme }: Props) {
   const [work, setWork] = useState<Pick<PrivateWork, 'slug' | 'name' | 'title'>[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -49,6 +50,19 @@ export default function PrivateCoursePage({ course, navigate, themeMode, onToggl
             </Disclose>
           )}
         </header>
+        <ul className="home__list">
+          {[...course.assignments]
+            .sort((a, b) => a.date.localeCompare(b.date))
+            .map((a) => (
+              <li key={a.slug}>
+                <a className="home__item" href={`${base}/${a.slug}`} onClick={go(`${base}/${a.slug}`)}>
+                  <span className="home__item-title">{a.title}</span>
+                  <Label className="label--muted label--keep">{formatDue({ due_date: a.date, term: course.term })}</Label>
+                </a>
+              </li>
+            ))}
+        </ul>
+        <h2 className="label label--muted home__label-h1 private-people">by student</h2>
         <ul className="home__list">
           {error && <Label className="label--muted">{error}</Label>}
           {work?.map((w) => (

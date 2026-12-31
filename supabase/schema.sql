@@ -224,8 +224,10 @@ create table if not exists private_courses (
   title text not null,
   term text not null default '',
   description text,
-  sort integer not null default 0
+  sort integer not null default 0,
+  assignments jsonb not null default '[]'  -- PrivateAssignment[] in src/lib/privateCourses.ts
 );
+alter table private_courses add column if not exists assignments jsonb not null default '[]';
 
 create table if not exists private_work (
   id uuid primary key default gen_random_uuid(),

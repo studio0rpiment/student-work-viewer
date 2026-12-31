@@ -12,6 +12,15 @@ export interface PrivateCourse {
   title: string
   term: string
   description: string | null
+  /** The course page lists these by date; each opens everyone's work for it. */
+  assignments: PrivateAssignment[]
+}
+
+export interface PrivateAssignment {
+  slug: string
+  /** The same words as the title of its section in each person's work. */
+  title: string
+  date: string
 }
 
 export interface PrivatePage {
@@ -49,7 +58,7 @@ const SIGNED_FOR = 600
 
 export async function listPrivateCourses(): Promise<PrivateCourse[]> {
   if (!supabase) return []
-  const { data, error } = await supabase.from('private_courses').select('slug, code, title, term, description').order('sort')
+  const { data, error } = await supabase.from('private_courses').select('slug, code, title, term, description, assignments').order('sort')
   if (error) throw error
   return data
 }
@@ -70,6 +79,14 @@ export async function getPrivateWork(course: string, slug: string): Promise<Priv
     .eq('course', course)
     .eq('slug', slug)
     .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+/** Everyone's work, for a page that shows one assignment. */
+export async function listFullPrivateWork(course: string): Promise<PrivateWork[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase.from('private_work').select('slug, name, title, sections').eq('course', course).order('sort')
   if (error) throw error
   return data
 }

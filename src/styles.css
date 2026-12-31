@@ -637,7 +637,11 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: po
 .box__text p { margin: 0 0 0.6rem; }
 .lightbox__svg { width: min(80vw, 60rem); height: 75vh; background: var(--line); mask: center / contain no-repeat; -webkit-mask: center / contain no-repeat; }
 
-/* Private courses: each file as its pages in order, all the same height. */
+/* Private courses. */
+.private-people { margin: 2.5rem 0 0.75rem; }
+.private-h2 { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; text-transform: none; }
+.private-h2 .label--link { color: var(--line); }
+/* Each file as its pages in order, all the same height. */
 .private-file + .private-file { margin-top: 1.75rem; }
 .private-file__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; margin: 0 0 0.75rem; }
 .private-pages { display: flex; flex-wrap: wrap; gap: 0.5rem; }
