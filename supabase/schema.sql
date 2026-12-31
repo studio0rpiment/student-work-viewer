@@ -203,3 +203,55 @@ drop policy if exists "admins write uploads" on storage.objects;
 create policy "admins write uploads" on storage.objects for all
   using (bucket_id = 'uploads' and is_admin())
   with check (bucket_id = 'uploads' and is_admin());
+
+-- ---------- private courses: only the owner's account can read them ----------
+-- No course, person or work is named here: this file is public. The rows and the images
+-- are loaded straight into the database and the private bucket.
+
+-- Stricter than is_admin(): also the one account that may see private courses.
+create or replace function is_owner() returns boolean
+  language sql stable security definer set search_path = '' as $$
+  select public.is_admin() and exists (
+    select 1 from auth.users u
+    where u.id = auth.uid() and lower(u.email) = 'kevin@orpiment.studio')
+$$;
+revoke all on function is_owner() from public, anon;
+grant execute on function is_owner() to authenticated;
+
+create table if not exists private_courses (
+  slug text primary key,
+  code text not null default '',
+  title text not null,
+  term text not null default '',
+  description text,
+  sort integer not null default 0
+);
+
+create table if not exists private_work (
+  id uuid primary key default gen_random_uuid(),
+  course text not null references private_courses(slug) on delete cascade,
+  slug text not null,
+  name text not null,
+  title text,
+  sections jsonb not null default '[]',  -- PrivateSection[] in src/lib/privateCourses.ts
+  sort integer not null default 0,
+  unique (course, slug)
+);
+
+alter table private_courses enable row level security;
+alter table private_work enable row level security;
+revoke all on private_courses, private_work from anon, authenticated;
+grant select on private_courses, private_work to authenticated;
+
+drop policy if exists "owner reads private courses" on private_courses;
+create policy "owner reads private courses" on private_courses for select to authenticated using (is_owner());
+drop policy if exists "owner reads private work" on private_work;
+create policy "owner reads private work" on private_work for select to authenticated using (is_owner());
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('private-work', 'private-work', false, 52428800, array['image/*', 'video/mp4'])
+  on conflict (id) do update set public = false;
+
+drop policy if exists "owner reads private-work files" on storage.objects;
+create policy "owner reads private-work files" on storage.objects for select
+  to authenticated using (bucket_id = 'private-work' and is_owner());

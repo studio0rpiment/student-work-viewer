@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import Label from '../components/Label'
 import SignIn from '../components/SignIn'
 import { useSession } from '../hooks/useSession'
+import { useIsAdmin } from '../hooks/useIsAdmin'
+import { usePrivateCourses } from '../hooks/usePrivateCourses'
 import { listShowcases } from '../lib/data'
 import { supabase } from '../lib/supabase'
 import { formatDue, type Showcase } from '../types'
@@ -18,6 +20,7 @@ export default function AdminPage({ navigate }: Props) {
   const { session, ready, signOut } = useSession()
   const [showcases, setShowcases] = useState<Showcase[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const privateCourses = usePrivateCourses(useIsAdmin())
 
   useEffect(() => {
     if (session) listShowcases().then(setShowcases).catch((e: Error) => setError(e.message))
@@ -52,6 +55,16 @@ export default function AdminPage({ navigate }: Props) {
             <a className="home__item" href={`/edit/${s.slug}`} onClick={go(`/edit/${s.slug}`)}>
               <span className="home__item-title">{s.title}</span>
               <Label className="label--muted label--keep">{formatDue(s)}</Label>
+            </a>
+          </li>
+        ))}
+        {privateCourses?.map((c) => (
+          <li key={c.slug}>
+            <a className="home__item" href={`/classes/${c.slug}`} onClick={go(`/classes/${c.slug}`)}>
+              <span className="home__item-title">
+                {c.title} {c.term}
+              </span>
+              <Label className="label--muted label--keep">private class</Label>
             </a>
           </li>
         ))}

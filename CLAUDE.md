@@ -34,6 +34,12 @@ A new course with forms gets its own settings in the forms app's `lib/course.ts`
 
 A course marked `draft: true` in `src/site.ts` shows only to a signed-in admin. `planned` lists work that has no page yet, for the admin only. Remove `draft` to publish the course.
 
+## Private courses
+
+A course only Kevin may see is not in `src/site.ts` or anywhere in this repo, which is public, as is the JavaScript the site ships. It is a row in `private_courses`, its people are rows in `private_work` (their texts, Drive links and page images as `sections`, see `src/lib/privateCourses.ts`), and the images are in the private bucket `private-work`. The database returns them only to Kevin's own account (`is_owner()` in `supabase/schema.sql`), and images open with signed addresses that expire after 10 minutes. After signing in at `/edit` the course appears on `/classes` and in the `/edit` list. Never write a private course's name, its students, titles or texts into this repo, a commit message or a seed file. Interview files are linked in Drive, never copied in.
+
+Each page image is stored twice as WebP: `<path>.webp` (longest side 1800 px) and `<path>-s.webp` (720 px).
+
 ## Local development
 
 `npm run dev` here (port 5173) plus `npm run dev` in the forms app (port 3000); Vite forwards the form paths to 3000.

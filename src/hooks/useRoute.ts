@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
  *   /, /classes                 list of courses
  *   /classes/:course            a course: its showcases and links
  *   /classes/:course/:slug      a showcase
+ *                               (a private course's addresses look the same, see lib/privateCourses.ts)
  *   /:slug                      a showcase (older links)
  *   /edit                       admin index (URL only, sign in required)
  *   /edit/new                   create a showcase
