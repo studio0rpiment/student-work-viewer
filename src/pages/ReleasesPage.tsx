@@ -4,7 +4,6 @@ import ReleaseList from '../components/ReleaseList'
 import SignIn from '../components/SignIn'
 import { useSession } from '../hooks/useSession'
 import { listReleases, withdrawRelease } from '../lib/data'
-import { supabase } from '../lib/supabase'
 import type { Release } from '../types'
 
 interface Props {
@@ -22,7 +21,6 @@ export default function ReleasesPage({ navigate }: Props) {
     if (session) listReleases().then(setReleases).catch((e: Error) => setError(e.message))
   }, [session])
 
-  if (!supabase) return null
   if (!ready) return null
   if (!session) return <SignIn />
 

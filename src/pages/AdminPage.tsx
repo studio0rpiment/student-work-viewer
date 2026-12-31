@@ -5,7 +5,6 @@ import { useSession } from '../hooks/useSession'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { usePrivateCourses } from '../hooks/usePrivateCourses'
 import { listShowcases } from '../lib/data'
-import { supabase } from '../lib/supabase'
 import { formatDue, type Showcase } from '../types'
 
 interface Props {
@@ -17,7 +16,7 @@ interface Props {
  * with a link to its editor, plus "+ new showcase".
  */
 export default function AdminPage({ navigate }: Props) {
-  const { session, ready, signOut } = useSession()
+  const { session, ready, unconfigured, signOut } = useSession()
   const [showcases, setShowcases] = useState<Showcase[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const privateCourses = usePrivateCourses(useIsAdmin())
@@ -26,7 +25,7 @@ export default function AdminPage({ navigate }: Props) {
     if (session) listShowcases().then(setShowcases).catch((e: Error) => setError(e.message))
   }, [session])
 
-  if (!supabase) return <Notice>no database configured — add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY</Notice>
+  if (unconfigured) return <Notice>no database configured — add DATABASE_URL (see the README)</Notice>
   if (!ready) return null
   if (!session) return <SignIn />
 
@@ -43,7 +42,7 @@ export default function AdminPage({ navigate }: Props) {
           <a className="label label--link" href="/" onClick={go('/')}>front page ↗</a>
           <a className="label label--link" href="/edit/new" onClick={go('/edit/new')}>+ new showcase</a>
           <a className="label label--link" href="/edit/releases" onClick={go('/edit/releases')}>releases</a>
-          <Label className="label--muted">{session.user.email}</Label>
+          <Label className="label--muted">{session.email}</Label>
           <button type="button" className="label label--link text-button" onClick={signOut}>sign out</button>
         </nav>
       </header>

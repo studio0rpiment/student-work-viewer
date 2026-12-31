@@ -6,6 +6,8 @@
     { "source": "/classes/prototyping-sp27/:form(midterm|final)", "destination": "https://assessment-forms-prototyping.vercel.app/classes/prototyping-sp27/:form" },
     { "source": "/classes/prototyping-sp27/:form(midterm|final)/:path*", "destination": "https://assessment-forms-prototyping.vercel.app/classes/prototyping-sp27/:form/:path*" },
     { "source": "/classes/prototyping-sp27/:dir(_next|api)/:path*", "destination": "https://assessment-forms-prototyping.vercel.app/classes/prototyping-sp27/:dir/:path*" },
+    { "source": "/api/:path*", "destination": "/api?path=:path*" },
+    { "source": "/files/:path*", "destination": "https://br-fancy-frost-bm0c20c8.storage.c-18.us-east-1.aws.neon.tech/uploads/:path*" },
     { "source": "/((?!sites/).*)", "destination": "/index.html" }
   ]
 }

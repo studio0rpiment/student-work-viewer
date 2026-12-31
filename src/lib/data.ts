@@ -1,4 +1,4 @@
-import { supabase } from './supabase'
+import { api, isUnconfigured } from './api'
 import students from '../data/students.json'
 import type { Entry, Release, ReleaseInput, Showcase } from '../types'
 
@@ -36,109 +36,75 @@ function fromJson(): Loaded {
   return { showcase, entries, fallback: true }
 }
 
+const enc = encodeURIComponent
+
 /** Load a showcase by slug, or the default one when slug is undefined. */
 export async function loadShowcase(slug?: string): Promise<Loaded | null> {
-  if (!supabase) return fromJson()
-
-  let q = supabase.from('showcases').select('*').limit(1)
-  q = slug ? q.eq('slug', slug) : q.eq('is_default', true)
-  const { data, error } = await q.maybeSingle()
-  if (error) throw error
-  if (!data) return null
-  const showcase = data as Showcase
-
-  const { data: entries, error: e2 } = await supabase
-    .from('entries')
-    .select('*')
-    .eq('showcase_id', showcase.id)
-    .order('sort')
-  if (e2) throw e2
-  return { showcase, entries: (entries ?? []) as Entry[], fallback: false }
+  try {
+    const found = await api<Omit<Loaded, 'fallback'> | null>('GET', `showcase${slug ? `?slug=${enc(slug)}` : ''}`)
+    return found && { ...found, fallback: false }
+  } catch (e) {
+    if (isUnconfigured(e)) return fromJson()
+    throw e
+  }
 }
 
+/** Every showcase, by due date. */
 export async function listShowcases(): Promise<Showcase[]> {
-  if (!supabase) return [fromJson().showcase]
-  const { data, error } = await supabase
-    .from('showcases')
-    .select('*')
-    // Chronological by due date — the front page reads as the course's progression.
-    .order('due_date', { ascending: true, nullsFirst: false })
-    .order('created_at', { ascending: true })
-  if (error) throw error
-  return (data ?? []) as Showcase[]
+  try {
+    return await api('GET', 'showcases')
+  } catch (e) {
+    if (isUnconfigured(e)) return [fromJson().showcase]
+    throw e
+  }
 }
 
-// ---- writes (require a signed-in admin; RLS enforces it server-side) ----
-
-function db() {
-  if (!supabase) throw new Error('No database configured')
-  return supabase
-}
+// ---- writes (require a signed-in admin; the database enforces it) ----
 
 export async function saveShowcase(patch: Partial<Showcase> & { id: string }) {
   const { id, ...rest } = patch
-  const { error } = await db().from('showcases').update(rest).eq('id', id)
-  if (error) throw error
+  await api('PATCH', `showcases/${enc(id)}`, rest)
 }
 
 export async function createShowcase(input: Pick<Showcase, 'slug' | 'title' | 'label_a' | 'label_b' | 'due_date' | 'term' | 'slots'>) {
-  const { data, error } = await db().from('showcases').insert(input).select().single()
-  if (error) throw error
-  return data as Showcase
+  return api<Showcase>('POST', 'showcases', input)
 }
 
 /** Removes the showcase and, via the FK cascade, all of its entries. Uploaded files stay in the bucket. */
 export async function deleteShowcase(id: string) {
-  const { error } = await db().from('showcases').delete().eq('id', id)
-  if (error) throw error
+  await api('DELETE', `showcases/${enc(id)}`)
 }
 
 export async function saveEntry(patch: Partial<Entry> & { id: string }) {
   const { id, ...rest } = patch
-  const { error } = await db().from('entries').update(rest).eq('id', id)
-  if (error) throw error
+  await api('PATCH', `entries/${enc(id)}`, rest)
 }
 
 export async function addEntry(showcase_id: string, sort: number) {
-  const { data, error } = await db()
-    .from('entries')
-    .insert({ showcase_id, name: '', sort })
-    .select()
-    .single()
-  if (error) throw error
-  return data as Entry
+  return api<Entry>('POST', 'entries', { showcase_id, name: '', sort })
 }
 
 export async function removeEntry(id: string) {
-  const { error } = await db().from('entries').delete().eq('id', id)
-  if (error) throw error
+  await api('DELETE', `entries/${enc(id)}`)
 }
 
 // ---- releases (students' permission to show their work) ----
-// Anyone may insert; only an admin may read or change (RLS in schema.sql).
+// A student on the roster may add one; only an admin may read or change them (neon/schema.sql).
 
-/**
- * Submit a release. No `.select()` after the insert: a signed-out student may
- * insert but not read the row back, so asking for it would fail.
- */
+/** Submit a release. The answer never includes the stored row: a signed-out student may not read it. */
 export async function submitRelease(input: ReleaseInput) {
-  const row = input.choice === 'none' ? { ...input, show_on_viewer: false, show_in_program: false } : input
-  const { error } = await db().from('releases').insert(row)
-  if (error) throw error
+  await api('POST', 'releases', input.choice === 'none' ? { ...input, show_on_viewer: false, show_in_program: false } : input)
 }
 
 /** Every release, newest first. Admin only. */
 export async function listReleases(): Promise<Release[]> {
-  const { data, error } = await db().from('releases').select('*').order('created_at', { ascending: false })
-  if (error) throw error
-  return (data ?? []) as Release[]
+  return api('GET', 'releases')
 }
 
 /** Mark a release withdrawn now; returns the timestamp that was stored. Admin only. */
 export async function withdrawRelease(id: string): Promise<string> {
   const withdrawn_at = new Date().toISOString()
-  const { error } = await db().from('releases').update({ withdrawn_at }).eq('id', id)
-  if (error) throw error
+  await api('PATCH', `releases/${enc(id)}`, { withdrawn_at })
   return withdrawn_at
 }
 

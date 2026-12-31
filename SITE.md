@@ -1,6 +1,6 @@
 # Student Work Viewer
 
-Status as of 25 September 2026. Repo: `~/__DEV/__GW_PROJECTS/student-work-viewer` (GitHub `studio0rpiment/student-work-viewer`, Vercel project `student-work-viewer`), deployed on Vercel, data in Supabase. Design language: **KP Minimal**.
+Status as of 25 September 2026. Repo: `~/__DEV/__GW_PROJECTS/student-work-viewer` (GitHub `studio0rpiment/student-work-viewer`, Vercel project `student-work-viewer`), deployed on Vercel, data in Neon. Design language: **KP Minimal**.
 
 ## Purpose
 
@@ -20,7 +20,7 @@ Everything is data-driven: a new assignment is a form, not a deploy. Editing hap
 
 **Admin** (`/edit`, `/edit/new`, `/edit/:slug`) — password sign-in for one fixed account. Index lists all showcases. New-showcase form: title, slug, one site or a pair, caption(s), due date, term. Editor: every field saves on blur/Enter (Escape reverts); rows have ↑ ↓ ×, "+ add", and "+ add from images" which takes a folder of files and makes a row per file named from the filename, uploading each. Each URL field has an "upload" button. "delete this showcase" at the bottom with an inline two-step confirm.
 
-**Images** — any URL ending in an image extension renders as `<img>` rather than an iframe. Uploads go to a public Supabase Storage bucket (`uploads/<showcase-slug>/…`, 10 MB cap, images only). iPhone HEIC files must be converted to real JPEGs first — browsers other than Safari won't render HEIC, and a `.jpg` extension on a HEIC file shows blank.
+**Images** — any URL ending in an image extension renders as `<img>` rather than an iframe. Uploads go to a public Neon storage bucket (`uploads/<showcase-slug>/…`, 10 MB cap, images only). iPhone HEIC files must be converted to real JPEGs first — browsers other than Safari won't render HEIC, and a `.jpg` extension on a HEIC file shows blank.
 
 **claude.ai artifacts** can't be iframed; save the artifact's HTML into `public/sites/` and link `/sites/<name>.html`.
 
@@ -30,12 +30,12 @@ Two colors per theme, everything derived: `--bg`, `--line`, `--muted` = line mix
 
 ## Technical stack
 
-Vite 5 + React 18 + TypeScript, no UI library, no router library (a 30-line path router in `hooks/useRoute.ts`). Supabase for Postgres (tables `showcases`, `entries`, `admins`), auth (password sign-in for one account; magic link removed because the built-in mailer is rate-limited), and Storage (bucket `uploads`). Row Level Security: anyone can read; writes require `is_admin()`, which looks the session's user up in `auth.users` and matches the email against `admins`. `supabase/schema.sql` is the whole schema and is re-runnable (every statement is `if not exists` / `or replace`, with additive `alter table` migrations). Env: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` in `.env.local` and Vercel; without them the app runs read-only from `src/data/students.json`. `vercel.json` rewrites deep links to the app except `/sites/*`.
+Vite 5 + React 18 + TypeScript, no UI library, no router library (a 30-line path router in `hooks/useRoute.ts`). Neon for Postgres (tables `showcases`, `entries`, `admins` and others) and files (bucket `uploads`). The browser never reaches the database: it calls `/api/…`, handled by `server/app.ts` (on Vercel through `api/index.ts`, in development through a plugin in `vite.config.ts`). `server/session.ts` signs in one account with a code or an emailed link and keeps the session in an httpOnly cookie. Row Level Security: anyone can read showcases; writes require `is_admin()`, which looks up the request's session and matches its email against `admins`. `neon/schema.sql` is the whole schema and is re-runnable. Env: see `.env.example`; without `DATABASE_URL` the app runs read-only from `src/data/students.json`. `vercel.json` rewrites deep links to the app except `/sites/*`.
 
-Key modules: `lib/data.ts` (the only file that talks to Supabase; JSON fallback), `lib/storage.ts` (uploads), `lib/skyline.ts` (packer), `types.ts` (Showcase, Entry, Slide, `toSlides`, `formatDue`, `isImage`), `themes.ts`, `site.ts` (app name, course). Components are small and composable: `Gallery` → `StudentGroup` → `Card` → `Media` → `SiteFrame` | `ImageFrame`; `ImageFlow` → `ImageTile`; `Carousel`, `Overlay`, `SlideCaption`; editor pieces `Field`, `EntryRow`, `UploadButton`, `BulkImport`, `SlotsPicker`, `ConfirmButton`, `ScaleControl`; `Toolbar`, `ThemeToggle`, `Icon`, `Label`. Hooks: `useRoute`, `useTheme`, `useSession`, `useShowcase`, `useSwipe`, `useImageRatio`.
+Key modules: `lib/data.ts` (showcases, entries and releases through `lib/api.ts`; JSON fallback), `lib/storage.ts` (uploads), `lib/skyline.ts` (packer), `types.ts` (Showcase, Entry, Slide, `toSlides`, `formatDue`, `isImage`), `themes.ts`, `site.ts` (app name, course). Components are small and composable: `Gallery` → `StudentGroup` → `Card` → `Media` → `SiteFrame` | `ImageFrame`; `ImageFlow` → `ImageTile`; `Carousel`, `Overlay`, `SlideCaption`; editor pieces `Field`, `EntryRow`, `UploadButton`, `BulkImport`, `SlotsPicker`, `ConfirmButton`, `ScaleControl`; `Toolbar`, `ThemeToggle`, `Icon`, `Label`. Hooks: `useRoute`, `useTheme`, `useSession`, `useShowcase`, `useSwipe`, `useImageRatio`.
 
 Browser notes learned the hard way: cross-origin iframes swallow wheel and key events, so swipe only works over margins (or inside same-origin local copies, which forward it); `overscroll-behavior-x: none` stops macOS turning the swipe into browser back; a cached image can finish loading before React attaches `onLoad`, so orientation is also measured on mount; browsers apply EXIF rotation before reporting `naturalWidth/Height`, so portrait phone photos come out right.
 
 ## Operational notes
 
-Supabase free tier limits are per organisation (roughly 1 GB storage, 500 MB database, 5 GB/month egress) and free projects pause after a week without API traffic; class visits keep it awake during the semester. Schema changes so far, all in `schema.sql`: `due_date`, `term`, `slots`, `tile` on showcases; `rot_a`, `rot_b` on entries; the `uploads` bucket and its policies.
+The Neon database sleeps after 5 quiet minutes and wakes on the next visit. Costs are in `NEON-MIGRATION.md`. Schema changes so far, all in `neon/schema.sql`: `due_date`, `term`, `slots`, `tile` on showcases; `rot_a`, `rot_b` on entries; the `uploads` bucket and its policies.

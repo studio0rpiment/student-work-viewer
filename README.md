@@ -1,6 +1,6 @@
 # Student Work Viewer
 
-Minimal gallery of paired websites (e.g. a student's "slop" build vs. their "mcp+skill" build), rendered live in outlined cards, with a fullscreen carousel. Data lives in Supabase; the app runs read-only from `src/data/students.json` when no database is configured.
+Minimal gallery of paired websites (e.g. a student's "slop" build vs. their "mcp+skill" build), rendered live in outlined cards, with a fullscreen carousel. Data lives in Neon Postgres, reached only through this site's own server (`server/`); the app runs read-only from `src/data/students.json` when no database is configured.
 
 ## Run
 
@@ -11,12 +11,14 @@ npm run dev
 
 ## Set up the database (once)
 
-1. Create a free project at supabase.com.
-2. SQL Editor → paste `supabase/schema.sql` → Run. This creates the tables, locks writes to the emails in `admins` (yours is seeded), and seeds the current showcase.
-3. Project Settings → API: copy the URL and anon key into `.env.local` (see `.env.example`), and into Vercel → Settings → Environment Variables. Redeploy.
-4. Authentication → URL Configuration: add your Vercel URL (and `http://localhost:5173`) to Redirect URLs so magic links come back to the app.
+The database, the buckets and the reasons for this design are in `NEON-MIGRATION.md`.
 
-The anon key is safe in the browser — Row Level Security is what protects writes, not the key.
+1. Copy `neon/.env.example` to `neon/.env` and fill it in.
+2. `npm run neon:schema -- --passwords` creates the tables, rules and roles, and saves each app's connection string in `neon/.env`.
+3. Copy `.env.example` to `.env.local` and fill it in. Add the same settings in Vercel.
+4. `npm run set-code` sets the sign-in code.
+
+None of these settings may start with `VITE_`: that would publish them.
 
 ## Routes
 
@@ -32,15 +34,9 @@ The anon key is safe in the browser — Row Level Security is what protects writ
 
 ## Editing
 
-Open `/edit`, type the admin code and press **sign in**, then pick a showcase. The account is fixed to `ADMIN_EMAIL` in `src/components/SignIn.tsx`; the code is that account's Supabase password. To set or change it, run in the Supabase SQL Editor (then delete the query so the code isn't kept in its history):
+Open `/edit`, type the admin code and press **sign in**, then pick a showcase. The account is fixed to `ADMIN_EMAIL` in `server/session.ts`; set or change the code with `npm run set-code`, which also signs every browser out.
 
-```sql
-update auth.users
-set encrypted_password = extensions.crypt('NEW-CODE', extensions.gen_salt('bf'))
-where email = 'kevin@orpiment.studio';
-```
-
-Backup: **or email me a sign-in link** sends a one-time link to that address that brings you back signed in. Supabase → Authentication → URL Configuration has Site URL `https://gwdesign.kevinpatton.site` and allows `https://gwdesign.kevinpatton.site/**`; without that the link lands on localhost. Every field saves when you leave it (blur) or press Enter; Escape reverts. Rows have ↑ ↓ to reorder and × to remove; **+ add** appends a blank row. The header lists other showcases and **+ new showcase**. At the bottom, **delete this showcase** removes it and all its rows after an inline confirmation (uploaded images stay in the bucket). Only emails in the `admins` table can write — add a row there to let a TA in.
+Backup: **or email me a sign-in link** sends that address a link that works once, for 30 minutes (Resend; `RESEND_API_KEY` and `MAIL_FROM`). Only the live site sends it; in development the link appears in the terminal. Every field saves when you leave it (blur) or press Enter; Escape reverts. Rows have ↑ ↓ to reorder and × to remove; **+ add** appends a blank row. The header lists other showcases and **+ new showcase**. At the bottom, **delete this showcase** removes it and all its rows after an inline confirmation (uploaded images stay in the bucket). Only emails in the `admins` table can write — add a row there to let a TA in.
 
 ## Reusing for another assignment
 
@@ -48,7 +44,7 @@ Backup: **or email me a sign-in link** sends a one-time link to that address tha
 
 ### Images instead of sites
 
-Any entry URL that ends in `.png`, `.jpg`, `.gif`, `.webp`, `.avif`, or `.svg` renders as an image rather than an iframe — cropped to the top in the card, shown whole in the carousel. In the editor, **+ add from images** takes a whole folder's worth of files at once — select them all, and each becomes a row named after its file (`Abigail.jpg` → Abigail) with the image uploaded. Each URL field also has an **upload** button that puts the file in the Supabase `uploads` bucket (public read, admin write; created by `schema.sql`) and fills the URL in. You can also paste any public image URL, or use `public/images/<file>.png` for images committed to the repo.
+Any entry URL that ends in `.png`, `.jpg`, `.gif`, `.webp`, `.avif`, or `.svg` renders as an image rather than an iframe — cropped to the top in the card, shown whole in the carousel. In the editor, **+ add from images** takes a whole folder's worth of files at once — select them all, and each becomes a row named after its file (`Abigail.jpg` → Abigail) with the image uploaded. Each URL field also has an **upload** button that puts the file in the `uploads` bucket on Neon (public read, admin write) and fills the URL in. You can also paste any public image URL, or use `public/images/<file>.png` for images committed to the repo.
 
 When every entry in a one-site showcase is an image, the gallery switches to a **flow** layout: tiles are packed 5px apart with a skyline algorithm (`src/lib/skyline.ts`) — each one drops into the lowest spot it fits, left to right, so there's no vertical slack between rows unless the shapes don't line up — with their longest side equal, names overlaid. Hover a tile for a **rotate** button — the tile's footprint turns with the image and its neighbours reflow around it (animated with the View Transitions API where supported). Anyone can rotate for their session; when you're signed in as admin the rotation is saved to the entry (`rot_a` / `rot_b`). The **+ / −** under the theme icon resize all tiles together (2rem steps, 8–48rem) under the same rules — the admin's setting is saved on the showcase (`tile`).
 

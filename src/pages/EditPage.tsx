@@ -9,7 +9,6 @@ import ConfirmButton from '../components/ConfirmButton'
 import { useSession } from '../hooks/useSession'
 import { useShowcase } from '../hooks/useShowcase'
 import { addEntry, deleteShowcase, listShowcases, removeEntry, reorderEntries, saveEntry, saveShowcase } from '../lib/data'
-import { supabase } from '../lib/supabase'
 import type { Entry, Showcase } from '../types'
 import Loading from '../components/Loading'
 
@@ -25,20 +24,17 @@ interface Props {
  * result rather than a refetch.
  */
 export default function EditPage({ slug, navigate }: Props) {
-  const { session, ready, signOut } = useSession()
+  const { session, ready, unconfigured, signOut } = useSession()
   const { state, patch } = useShowcase(slug)
   const [others, setOthers] = useState<Showcase[]>([])
   const [error, setError] = useState<string | null>(null)
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
 
   useEffect(() => {
-    if (!session || !supabase) return
+    if (!session) return
     listShowcases().then(setOthers).catch(() => {})
-    // Ask the database whether this session may write — the same check RLS uses.
-    supabase.rpc('is_admin').then(({ data }) => setIsAdmin(data === true))
   }, [session])
 
-  if (!supabase) return <Notice>no database configured — add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY</Notice>
+  if (unconfigured) return <Notice>no database configured — add DATABASE_URL (see the README)</Notice>
   if (!ready || state.status === 'loading') return <Loading />
   if (!session) return <SignIn />
   if (state.status === 'missing') return <Notice>no showcase at /{slug}</Notice>
@@ -105,7 +101,7 @@ export default function EditPage({ slug, navigate }: Props) {
             ))}
           <a className="label label--link" href="/edit/new" onClick={(e) => { e.preventDefault(); navigate('/edit/new') }}>+ new showcase</a>
           <Label className="label--muted">
-            {session.user.email}{isAdmin === false && ' — not an admin'}
+            {session.email}{!session.admin && ' — not an admin'}
           </Label>
           <button type="button" className="label label--link text-button" onClick={signOut}>sign out</button>
         </nav>

@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
-import Label from '../components/Label'
 import ReleaseForm from '../components/ReleaseForm'
 import ThemeToggle from '../components/ThemeToggle'
 import Toolbar from '../components/Toolbar'
 import { submitRelease } from '../lib/data'
-import { supabase } from '../lib/supabase'
 import { DONE, INTRO, PLACES, TITLE, choiceLabel } from '../releaseCopy'
 import { currentCourse, findCourse } from '../site'
 import type { ThemeMode } from '../themes'
@@ -43,9 +41,7 @@ export default function ReleasePage({ themeMode, onToggleTheme }: Props) {
       </Toolbar>
       <main className="release">
         <h1 className="release__title">{TITLE}</h1>
-        {!supabase ? (
-          <Label className="label--muted">no database configured</Label>
-        ) : sent ? (
+        {sent ? (
           <Confirmation sent={sent} />
         ) : (
           <>

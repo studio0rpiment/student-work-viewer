@@ -1,10 +1,10 @@
-import { supabase } from './supabase'
+import { api } from './api'
 
 /**
  * Courses that only the owner may see. Nothing about them is in this code: the courses, the
- * people, the texts and the image paths are rows the database returns to the owner's account
- * alone, and the images are in a private bucket opened with short-lived signed addresses.
- * The rules are in supabase/schema.sql (is_owner, private_courses, private_work).
+ * people, the texts and the image paths are rows the database returns to the owner's session
+ * alone, and the images are in a private bucket opened with signed addresses that last 10
+ * minutes. The rules are in neon/schema.sql (is_owner, private_courses, private_work).
  */
 export interface PrivateCourse {
   slug: string
@@ -52,49 +52,27 @@ export interface PrivateWork {
   sections: PrivateSection[]
 }
 
-const BUCKET = 'private-work'
-/** How long a signed address works, in seconds. */
-const SIGNED_FOR = 600
+const enc = encodeURIComponent
 
 export async function listPrivateCourses(): Promise<PrivateCourse[]> {
-  if (!supabase) return []
-  const { data, error } = await supabase.from('private_courses').select('slug, code, title, term, description, assignments').order('sort')
-  if (error) throw error
-  return data
+  return api('GET', 'private-courses')
 }
 
 /** The people in a course, for its list. */
 export async function listPrivateWork(course: string): Promise<Pick<PrivateWork, 'slug' | 'name' | 'title'>[]> {
-  if (!supabase) return []
-  const { data, error } = await supabase.from('private_work').select('slug, name, title').eq('course', course).order('sort')
-  if (error) throw error
-  return data
-}
-
-export async function getPrivateWork(course: string, slug: string): Promise<PrivateWork | null> {
-  if (!supabase) return null
-  const { data, error } = await supabase
-    .from('private_work')
-    .select('slug, name, title, sections')
-    .eq('course', course)
-    .eq('slug', slug)
-    .maybeSingle()
-  if (error) throw error
-  return data
+  return api('GET', `private-work/${enc(course)}`)
 }
 
 /** Everyone's work, for a page that shows one assignment. */
 export async function listFullPrivateWork(course: string): Promise<PrivateWork[]> {
-  if (!supabase) return []
-  const { data, error } = await supabase.from('private_work').select('slug, name, title, sections').eq('course', course).order('sort')
-  if (error) throw error
-  return data
+  return api('GET', `private-work/${enc(course)}?full=1`)
 }
 
-/** Signed addresses by path. A path the visitor may not open is left out. */
+export async function getPrivateWork(course: string, slug: string): Promise<PrivateWork | null> {
+  return api('GET', `private-work/${enc(course)}/${enc(slug)}`)
+}
+
+/** Signed addresses by path; none for a visitor who may not open them. */
 export async function signPaths(paths: string[]): Promise<Record<string, string>> {
-  if (!supabase || !paths.length) return {}
-  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrls(paths, SIGNED_FOR)
-  if (error) throw error
-  return Object.fromEntries(data.flatMap((d) => (d.path && d.signedUrl ? [[d.path, d.signedUrl]] : [])))
+  return paths.length ? api('POST', 'private-files', { paths }) : {}
 }
