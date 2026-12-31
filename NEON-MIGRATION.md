@@ -39,6 +39,7 @@ Three Vercel projects are involved: `student-work-viewer`, `assessment-forms` (E
 
 - Neon's storage credentials open every bucket, not one. The forms app's credential could therefore read the private course's images. Supabase's service key has the same reach today, and more.
 - Neon Object Storage has no content delivery network. Pictures come from Virginia; browsers keep them for a year.
+- `vercel.json` names the bucket of the Neon branch `main`, so a preview on another branch shows `main`'s pictures.
 - Neon's current documentation does not mark Object Storage as beta.
 
 ## The signing secret
@@ -68,13 +69,15 @@ The first visit after a quiet spell waits for the database to wake.
 
 ## What was tested
 
-All on local servers against the Neon `test` branch, with made-up accounts and students. No email was sent, no calendar event made, and nothing was written to Supabase, Notion or the live sites.
+On local servers against the Neon `test` branch, with made-up accounts and students. The viewer was also tested on a Vercel preview, since removed with its settings. Both forms projects build on Vercel. No email was sent, no calendar event made, and nothing was written to Supabase, Notion or the live sites.
 
 - **Copy:** every table matches by row count and checksum, every file by SHA-256, size and type. Supabase calculated its own checksums as a second check.
 - **Same answers:** for the midterm grader, final grader, course grades, meeting board and meeting overview, the new code on Neon gave exactly the same answer as the live code on Supabase. All 137 scans and media files opened.
 - **Viewer:** course pages, galleries, stored pictures, admin editing, image upload, release form, sign-in by code and by link, sign-out, the private course.
 - **Forms, both deployments:** code sign-in, drafts, midterm and final feedback before and after release, both graders, course grades, class list loading. Meeting booking, moving, cancelling, a taken slot and the calendar feed were tested for F26; SP27 has no meetings.
 - **Privacy, by direct request:** visitors, forged cookies and ordinary accounts get no releases, grades, private course or signed addresses. An admin who is not the owner gets no private course. No bucket can be listed, and private files refuse unsigned requests. Neither JavaScript bundle holds a key or database address.
+
+- **Vercel:** `/api` and `/files` work, the sign-in cookie reaches the forms app through the forwarded addresses, and a visitor cannot fake their address to escape the limit on wrong codes.
 
 **Not tested:** real email (sign-in link, draft links, codes, booking mail), a real form submission to Notion, and the real calendar script. The code for mail and Notion did not change, except the viewer's sign-in link, which is new.
 
@@ -93,7 +96,7 @@ About 30 minutes, most of it checking. The sites stay up.
 4. Add these to **Production** in Vercel. Leave every `SUPABASE` setting in place: going back needs them.
    - `student-work-viewer`: `DATABASE_URL` (`viewer_app`, pooled), `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `RESEND_API_KEY`, `MAIL_FROM`.
    - `assessment-forms` and `assessment-forms-prototyping`: `DATABASE_URL` (`forms_app`, pooled), the four `S3_` settings, `SIGNING_SECRET`.
-5. Update both branches from `main`, and run the tests again if anything changed.
+5. Update both branches from `main`. If anything changed there, test again before going on.
 
 **Pause, copy, deploy (about 5 minutes)**
 
