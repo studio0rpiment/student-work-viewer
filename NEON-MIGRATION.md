@@ -1,6 +1,6 @@
 # Moving the class sites from Supabase to Neon
 
-Prepared 31 December 2026. **The live sites have used Neon since 1 January 2027.** Supabase is unchanged and is the way back.
+Prepared 31 December 2026. **The live sites have used Neon since 1 January 2027.** Supabase is no longer used.
 
 This repo is public: this file names no private course, student, code or key.
 
@@ -124,16 +124,8 @@ About 30 minutes, most of it checking. The sites stay up.
 13. Send one emailed sign-in link.
 14. The calendar script's next run succeeds (script.google.com → Executions).
 
-## Going back
+## Supabase is retired
 
-In Vercel, roll all three projects back to the deployment before the switch (Deployments → Instant Rollback). They use Supabase again within a minute, with their old settings and Kevin's old code. Then revert the two merges, so the next push does not switch again.
+On 1 January 2027 Kevin decided to keep nothing on Supabase. Before the cleanup, every table, file and the class list matched Neon (only the calendar script's status row differed). The `supabase/` folders, the copy script and the `SUPABASE` settings in Vercel were then removed. `SIGNING_SECRET` stays: it must never change.
 
-Work saved on Neon after the switch is **not** in Supabase. Before going back, run `npm run neon:copy -- --check` to see which tables differ, and copy those rows by hand. For that reason, decide within the first days.
-
-Supabase stays as it is until Kevin says otherwise. A free project pauses after a week without use, which would end the way back until it is restored.
-
-## After Kevin is satisfied
-
-- Save a last export of Supabase, then close the project.
-- Remove the `SUPABASE` settings from Vercel. Keep `SIGNING_SECRET`.
-- Delete both `supabase/` folders, `neon/copy.mjs`, and the Neon branch `test`.
+Once the Supabase project is deleted there is no way back to it. Neon keeps 7 days of history, from which the database can be restored.

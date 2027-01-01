@@ -8,7 +8,6 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "neon:schema": "node neon/setup.mjs",
-    "neon:copy": "node neon/copy.mjs",
     "set-code": "node neon/set-code.mjs"
   },
   "dependencies": {

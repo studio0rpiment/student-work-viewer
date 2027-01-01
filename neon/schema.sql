@@ -228,11 +228,3 @@ drop policy if exists "owner reads private courses" on private_courses;
 create policy "owner reads private courses" on private_courses for select to viewer_app using (is_owner());
 drop policy if exists "owner reads private work" on private_work;
 create policy "owner reads private work" on private_work for select to viewer_app using (is_owner());
-
--- ---------- the move from Supabase ----------
--- One row once the live sites use this database. neon/copy.mjs then refuses to run, so a late
--- copy can't overwrite new work.
-create table if not exists private.went_live (
-  id int primary key default 1 check (id = 1),
-  at timestamptz not null default now()
-);

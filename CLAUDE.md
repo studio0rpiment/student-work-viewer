@@ -42,7 +42,7 @@ Each page image is stored twice as WebP: `<path>.webp` (longest side 1800 px) an
 
 ## Database
 
-Neon Postgres and Neon Object Storage, project `class-sites`, shared with the forms app (`neon/schema.sql` in each repo; `NEON-MIGRATION.md` has the design, the switch from Supabase and the way back). The browser only calls this site's `/api` (`server/app.ts`); the database's row level security decides what each session sees. Keys stay on the server: never give one a `VITE_` name. The forms app's `SIGNING_SECRET` must never change.
+Neon Postgres and Neon Object Storage, project `class-sites`, shared with the forms app (`neon/schema.sql` in each repo; `NEON-MIGRATION.md` has the design, the costs and the record of the move from Supabase, which is no longer used). The browser only calls this site's `/api` (`server/app.ts`); the database's row level security decides what each session sees. Keys stay on the server: never give one a `VITE_` name. The forms app's `SIGNING_SECRET` must never change.
 
 ## Local development
 
