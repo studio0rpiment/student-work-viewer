@@ -1,6 +1,6 @@
 # Moving the class sites from Supabase to Neon
 
-Prepared 31 December 2026. **The live sites still use Supabase.** Everything here is built and tested on branches; the switch waits for Kevin's yes.
+Prepared 31 December 2026. **The live sites have used Neon since 1 January 2027.** Supabase is unchanged and is the way back.
 
 This repo is public: this file names no private course, student, code or key.
 
@@ -82,6 +82,16 @@ On local servers against the Neon `test` branch, with made-up accounts and stude
 **Not tested:** real email (sign-in link, draft links, codes, booking mail), a real form submission to Notion, and the real calendar script. The code for mail and Notion did not change, except the viewer's sign-in link, which is new.
 
 ## The switch
+
+**Done on 1 January 2027.** The steps below are kept as the record. Steps 12 to 14 (Kevin signed in, an emailed link, the calendar script) are Kevin's to check.
+
+The deployments before the switch, for Instant Rollback:
+
+| Project | Deployment |
+| --- | --- |
+| `student-work-viewer` | `dpl_F9nW7A8n4BbjrSewpVBMspTXpYVZ` (commit `959c292`) |
+| `assessment-forms` | `dpl_8kUciovoMZEoRx4fUhoKyFbiYW3W` (commit `b7c1221`) |
+| `assessment-forms-prototyping` | `dpl_EXwZeQG11M2LfbqQRijeDZNMy69b` (commit `b7c1221`) |
 
 About 30 minutes, most of it checking. The sites stay up.
 
